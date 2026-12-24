@@ -1,0 +1,222 @@
+{
+ "version": "0.13.0",
+ "coquille": "0.13.0",
+ "fichiers": {
+  "aide.js": {
+   "sha": "3a0598ed82bf44c270efb7a994a77fd936b38d236104377fa8191bd5801ccf74",
+   "taille": 15015
+  },
+  "audio.js": {
+   "sha": "9d6bcf766b46ed4cd07eb5dc9815e6d000260de50fc6863d3d93aea0b1626068",
+   "taille": 12634
+  },
+  "combat.js": {
+   "sha": "b4aa339e27d8b0c81e4a6bc57dc5a78af4651c86b2b6c19f315f13af36de358e",
+   "taille": 15151
+  },
+  "decor.js": {
+   "sha": "447866cf639cb1c04c141ae4f47d05f3ec964ac9cf63c1bc9db4db4003ee5d2d",
+   "taille": 23879
+  },
+  "defendre.jpg": {
+   "sha": "03c172673c1478fe19e882f428d2a26f0bc7d8cbea75286135ecc4b9c406eb7d",
+   "taille": 67913
+  },
+  "faces.js": {
+   "sha": "c04be4a232ac500e8fb89d23f99d983ea4bb0592b82e4b138e4c2cccd950ae02",
+   "taille": 26092
+  },
+  "fin.js": {
+   "sha": "01aab4ba4c91690c2b13e9b6c2fd6c9883681e923b9a232cdfcddf97aa1d5900",
+   "taille": 8716
+  },
+  "folk.js": {
+   "sha": "2752a3da8256101544ef74bb34eb47f4f177581e4ffb30699488cdee6b55cfb9",
+   "taille": 13983
+  },
+  "gagner.jpg": {
+   "sha": "e6b2e7c6445b84dc66c6d7d5119d62247f67938eefe39de3fb4082241b42e171",
+   "taille": 81149
+  },
+  "game.js": {
+   "sha": "02ff77a1d87183ac32280b67ccbba1f4af69772af856752bc20c410b5f5dfef9",
+   "taille": 126784
+  },
+  "index.html": {
+   "sha": "d70aaaa2dc94c232e4f9e8538ac9de171eb01e868dae00920fc99ed2c5ba179e",
+   "taille": 2669
+  },
+  "isle.js": {
+   "sha": "15de47d6711818d7f05d88e2fa3e6fd81b6dbe48230e1f43bbe3746b2c8ede8b",
+   "taille": 23388
+  },
+  "kit.js": {
+   "sha": "ff76e4d083c3e88d9bf437feb239719b54ae4799bf2d343579fa56132bc6e0bf",
+   "taille": 12694
+  },
+  "legende.jpg": {
+   "sha": "ce7a39888fb6dad85587c292e52c68ffe46b364092a5cf17791d4ac4847f1ed7",
+   "taille": 42081
+  },
+  "lib/addons/postprocessing/EffectComposer.js": {
+   "sha": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669",
+   "taille": 4651
+  },
+  "lib/addons/postprocessing/MaskPass.js": {
+   "sha": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f",
+   "taille": 2231
+  },
+  "lib/addons/postprocessing/OutputPass.js": {
+   "sha": "32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7",
+   "taille": 2524
+  },
+  "lib/addons/postprocessing/Pass.js": {
+   "sha": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
+   "taille": 1706
+  },
+  "lib/addons/postprocessing/RenderPass.js": {
+   "sha": "6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8",
+   "taille": 1941
+  },
+  "lib/addons/postprocessing/ShaderPass.js": {
+   "sha": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781",
+   "taille": 1576
+  },
+  "lib/addons/postprocessing/UnrealBloomPass.js": {
+   "sha": "3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9",
+   "taille": 12410
+  },
+  "lib/addons/shaders/CopyShader.js": {
+   "sha": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d",
+   "taille": 571
+  },
+  "lib/addons/shaders/LuminosityHighPassShader.js": {
+   "sha": "9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb",
+   "taille": 1147
+  },
+  "lib/addons/shaders/OutputShader.js": {
+   "sha": "4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0",
+   "taille": 1490
+  },
+  "lib/addons/utils/BufferGeometryUtils.js": {
+   "sha": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+   "taille": 31768
+  },
+  "lib/polices/alegreya-sans-LICENCE.txt": {
+   "sha": "88e1533e966154efb4a5279bbbc919d94e85d2a0d864849ecd6e1506b74a38c2",
+   "taille": 6088
+  },
+  "lib/polices/alegreya-sans-latin-400-normal.woff2": {
+   "sha": "b2a5a35a2563a2f9bf9fb91939fc6ea6c115e9811cda5c4a37d02f623c7c4dbe",
+   "taille": 23708
+  },
+  "lib/polices/alegreya-sans-latin-500-normal.woff2": {
+   "sha": "55b61d22cc7afd0bca94d17a84f0e92963b8f5216dbfbde56b2f6cf530c9b2dd",
+   "taille": 23928
+  },
+  "lib/polices/alegreya-sans-latin-700-normal.woff2": {
+   "sha": "5acd19a588614d23e52b741a21dd8555178ab4932c3195c6d8fb4b296f84acae",
+   "taille": 23976
+  },
+  "lib/polices/alegreya-sans-latin-800-normal.woff2": {
+   "sha": "93e1e6c3b5ee009ad7ea835a9f2a49a2503644ecca8a0f0c15e27487fb43a75d",
+   "taille": 23956
+  },
+  "lib/polices/alegreya-sans-latin-ext-400-normal.woff2": {
+   "sha": "c76008bc2a70ed1bdfd00cf5639e6a7163b7f1a095e50aac94d8c8dcd5eab337",
+   "taille": 21276
+  },
+  "lib/polices/alegreya-sans-latin-ext-500-normal.woff2": {
+   "sha": "578e5203186650ae0a335692f1ecc71b0591f569f3bbeae7bfcf55874e199514",
+   "taille": 21500
+  },
+  "lib/polices/alegreya-sans-latin-ext-700-normal.woff2": {
+   "sha": "8f289f338a955d3a9d51cd59a0a99e96627fe54d3c54859f4eeeacb9f24b80bc",
+   "taille": 21868
+  },
+  "lib/polices/alegreya-sans-latin-ext-800-normal.woff2": {
+   "sha": "53602e2a2e8094e5e5ae226e6be0d6cb423025e0f30db53292e831efa37c34aa",
+   "taille": 21860
+  },
+  "lib/polices/grenze-LICENCE.txt": {
+   "sha": "1160154960f3a132f0d014459f93e9b120b79784fe07a4c4ab7e9edb9e9cf62b",
+   "taille": 4495
+  },
+  "lib/polices/grenze-latin-600-normal.woff2": {
+   "sha": "41597f15dbc04b9fb9ce8afdc20ddfdb2e443eb943afcb2a453530b15ea92be3",
+   "taille": 15356
+  },
+  "lib/polices/grenze-latin-700-normal.woff2": {
+   "sha": "389cf92f25e05980e29b5d4c2496299ad8a5b843dd28294219a15bb1dbd06339",
+   "taille": 15420
+  },
+  "lib/polices/grenze-latin-ext-600-normal.woff2": {
+   "sha": "cad1707d5eefefc70ccbb4f795e32911248ac4ee37d7e0c909e6b83e898d3c98",
+   "taille": 12568
+  },
+  "lib/polices/grenze-latin-ext-700-normal.woff2": {
+   "sha": "988af48a87aeec01bb55790c851906d6664cb0b75175b385fbae6fae719b3bdb",
+   "taille": 12684
+  },
+  "lib/polices/polices.css": {
+   "sha": "f15db854e4b4f364bab9caf2a7d19fa4d0c9a02761774f78e9254f9749a1ed40",
+   "taille": 2974
+  },
+  "lib/three-LICENCE.txt": {
+   "sha": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+   "taille": 1081
+  },
+  "lib/three.module.min.js": {
+   "sha": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "taille": 691648
+  },
+  "lignee.js": {
+   "sha": "08c0c44d51f758d19d0aa9703148c33633c0ea1692135e6c30b11842a180e504",
+   "taille": 5209
+  },
+  "main.js": {
+   "sha": "072b21541566baf6da0acfcb85464a6e10f55716f7966731ebe72e7f8570b912",
+   "taille": 130627
+  },
+  "musiques.js": {
+   "sha": "3ca98f7fe460cb8862e3436cad04b48e656287b8a3d0527c4ae5956700a46e23",
+   "taille": 136
+  },
+  "nourrir.jpg": {
+   "sha": "47209abc59d7d69528be4e9b23564cf4c7e8db9d4600397a9c7f1ef2d105725c",
+   "taille": 53151
+  },
+  "places.js": {
+   "sha": "62bd147cb19f1f3496f834d5d88b0f23a2eea0b06d2ad1173efddb2201518995",
+   "taille": 52547
+  },
+  "poly.js": {
+   "sha": "6fd5f511af58df900eb1ddb2070be55dee0c17fd2668af9ee0e976242d19f537",
+   "taille": 13874
+  },
+  "portraits.js": {
+   "sha": "b9243ff410baef9afd98de23373161c758214a3e39e01deccef0b32d090569b1",
+   "taille": 5737
+  },
+  "routes.js": {
+   "sha": "a90cfb9fdbf6b7017a5cdf26ec6dced3cf885907c2c0fb9eee7905035112f87c",
+   "taille": 3137
+  },
+  "saga.js": {
+   "sha": "67bb4ae4de3230099ef90fe0375e0eabb24e00a8baf0dbfdca5a870a178c30fd",
+   "taille": 10554
+  },
+  "style.css": {
+   "sha": "4041afe4d69ab7b816e54f83515eeb3a51f542b1d9f973b37f297603825a9bdc",
+   "taille": 60981
+  },
+  "tuto.js": {
+   "sha": "552e850c90bd02f7d28c672e7d1680b54ffd267fc5ae02f8c5d8ecae9de5a7d5",
+   "taille": 14687
+  },
+  "world.js": {
+   "sha": "418b51fdbf4e7de24d3d4bf95b17d539c56ca93fa976a24a0c9d5bd44f585739",
+   "taille": 33211
+  }
+ }
+}

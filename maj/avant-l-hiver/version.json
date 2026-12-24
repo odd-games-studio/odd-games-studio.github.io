@@ -1,0 +1,134 @@
+{
+ "version": "0.2.0",
+ "coquille": "0.2.0",
+ "fichiers": {
+  "anime.js": {
+   "sha": "dd0fe76a17535eb669591b6f4a285a9eb27f5af2aa0b020ac3309de27448aa42",
+   "taille": 16128
+  },
+  "arbre.js": {
+   "sha": "bb7e87e01fa0c9d23c0f468b8b4df73a67fd94c02f1dea27e7bb34b772c88e42",
+   "taille": 11750
+  },
+  "bandana.js": {
+   "sha": "cc74f2b08bfdff30b9439c65fb248aa3ecfcb405dd5c8d2eee2260a58bdc9d9c",
+   "taille": 9738
+  },
+  "betes.js": {
+   "sha": "a30c302232db3e8a3bcbecbe2f5003edf53592cc4f0dbad7d7b5c90c9cba4f62",
+   "taille": 10853
+  },
+  "brodure.js": {
+   "sha": "6f11217e9ad8b5a37d6542858f592bc97b1d663385aa4d705f764259fba7c446",
+   "taille": 14248
+  },
+  "but.js": {
+   "sha": "86d3376b5daaa3aa8aa5caca7cf25c9e386496452388e910ea705c6bad4a02ef",
+   "taille": 3799
+  },
+  "carte.js": {
+   "sha": "d03a4378c61224eb58b08933d928d4c52e821016b62ba4aecd135887bbf4e870",
+   "taille": 28281
+  },
+  "choses.js": {
+   "sha": "baeff1305ecb3fa885a191bf6315f80d6ea83c90ea0ae87e1294bc7e3dcfd7ca",
+   "taille": 11827
+  },
+  "corps.js": {
+   "sha": "1dbbb3b4b1a740fad2afdbd56a6dd26763764a344ffce0d69179aa976a3fa092",
+   "taille": 8812
+  },
+  "couverture.js": {
+   "sha": "ba329f02efd6fb4fe72f77443e37386264930ee390b1c1d43f9400ca302e3a1e",
+   "taille": 15711
+  },
+  "dessin.js": {
+   "sha": "1a4cccaca4c5905ca67918f53b5614273faafa9c86207b3c81d175b628077daa",
+   "taille": 1530
+  },
+  "ecrans.js": {
+   "sha": "8691cdb0667e8d8fd86b4e3223ec3d7e7648b12b76190fa82067b956019ecfbb",
+   "taille": 7054
+  },
+  "encre.js": {
+   "sha": "349c60c03a42524390784aa8d847744bb1925661e738e99aab9cbaba15ec811d",
+   "taille": 18130
+  },
+  "foulard.js": {
+   "sha": "1938f1f9ea36a1f1d24cf6f54f7a8dd3c3f24b1c9b9d441f8f24b021fe0da83d",
+   "taille": 3945
+  },
+  "histoire.js": {
+   "sha": "ba29672b577d26f82e090ebda519c400329839baef00cdaf25613acf3bbb574e",
+   "taille": 26911
+  },
+  "hud.js": {
+   "sha": "7dfe8a76843dcb044c60925389068806250b97f847a06d2a4559cbfd85115fe8",
+   "taille": 12024
+  },
+  "index.html": {
+   "sha": "47c43fe00b138cbc8230caf2bbe0e561eb2089e6018491494fa1a873f865546d",
+   "taille": 21450
+  },
+  "jeu.js": {
+   "sha": "1f42709e5735ae4c0ff5e6bb8e47c46f8b15b24f87a93513256c9f0340554e95",
+   "taille": 82318
+  },
+  "lib/addons/postprocessing/Pass.js": {
+   "sha": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
+   "taille": 1706
+  },
+  "lib/three-LICENCE.txt": {
+   "sha": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+   "taille": 1081
+  },
+  "lib/three.module.min.js": {
+   "sha": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "taille": 691648
+  },
+  "lieux.js": {
+   "sha": "5f48bf296808f1ebf9e035b745192834cf87b21446af5e48b93d79564202b21e",
+   "taille": 8368
+  },
+  "monde.js": {
+   "sha": "d0ee609400b4ea53dcce65073685d236070f546bb1e86d40287b50c892f79b04",
+   "taille": 19949
+  },
+  "nav.js": {
+   "sha": "8c16e7623b16b192675dc17305733f5c8305ef617ba8d2f239b2cfd5fd34f461",
+   "taille": 4105
+  },
+  "outils.js": {
+   "sha": "0255bcdc9676bfa1fe7edbe3d9a0bd96cef7f2eea3e1052fa1816c3a27adf9be",
+   "taille": 7524
+  },
+  "pause.js": {
+   "sha": "bb1485dc420b226847783eea4f3b78cb5f1d90c5e18015742c5b4fdcfa22de74",
+   "taille": 8106
+  },
+  "pays.js": {
+   "sha": "fc13870f9e5ea61ae1fb9a22d6e3547d56452a44332449c09e76268df647b472",
+   "taille": 34680
+  },
+  "perso.js": {
+   "sha": "b14eb4cdd521467d4e03d696a544563a1f0281ed6699bce3034a4bf5f1800c2d",
+   "taille": 21190
+  },
+  "sons.js": {
+   "sha": "347891a4e49e340e645e0d1949a34969606e8626aedcba031735d0b78f5fc27b",
+   "taille": 9597
+  },
+  "tissu.js": {
+   "sha": "38e67b75482c58bc53f4553d88ebb864ad057152d3f212ec10ff286add40eec9",
+   "taille": 4758
+  },
+  "vie.js": {
+   "sha": "546fa486d4af6e6837e256fd73dad032852ad825e793cd356ce9a6014f029938",
+   "taille": 29359
+  },
+  "voyage.js": {
+   "sha": "b12f6c1f18eeeff0b320bd1a6948b93778a395d2af1b6dd6a964b06e20ccd5e8",
+   "taille": 7393
+  }
+ }
+}

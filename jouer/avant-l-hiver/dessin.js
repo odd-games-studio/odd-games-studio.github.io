@@ -1,0 +1,7 @@
+// Idée à l'essai (jeu.html?dessin) : le pays est une page blanche. Le chien trace ce qu'il sent, le voyageur met la couleur, l'hiver efface.
+import * as T from 'three'; import { noise } from './outils.js'; import { borne } from './corps.js';
+const N = 256, C = 124, X0 = -62, Z0 = -68;
+export class Dessin { constructor() { this.D = new Uint8Array(N * N * 4); this.tex = new T.DataTexture(this.D, N, N, T.RGBAFormat); this.tex.magFilter = this.tex.minFilter = T.LinearFilter; this.tex.needsUpdate = true; this.front = 41; this.t = 0; }
+  rond(x, z, r, canal, dt, v = 3) { const p = C / N, i0 = Math.floor((x - r - X0) / p), i1 = Math.ceil((x + r - X0) / p), j0 = Math.floor((z - r - Z0) / p), j1 = Math.ceil((z + r - Z0) / p); for (let j = Math.max(0, j0); j <= Math.min(N - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(N - 1, i1); i++) { const wx = X0 + (i + .5) * p, wz = Z0 + (j + .5) * p, d = Math.hypot(wx - x, wz - z) / r, b = borne((1 - d) * 3.2, 0, 1) * 255, k = (j * N + i) * 4 + canal; if (wz < this.front && this.D[k] < b) this.D[k] = Math.min(b, this.D[k] + dt * v * 255 + 1); } }
+  // l'hiver efface tout ce qu'il a dépassé
+  gomme(dt) { const p = C / N, D = this.D; for (let j = Math.max(0, Math.floor((this.front - 3 - Z0) / p)); j < N; j++) for (let i = 0; i < N; i++) { const wx = X0 + i * p, wz = Z0 + j * p; if (wz + 2.6 * noise(wx * .22, wz * .22, 3) > this.front) { const k = (j * N + i) * 4; for (let c = 0; c < 2; c++) if (D[k + c]) D[k + c] = Math.max(0, D[k + c] - dt * 420 - 1); } } } }

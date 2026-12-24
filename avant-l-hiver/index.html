@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avant l’hiver</title>
+<meta property="og:title" content="Avant l’hiver"><meta property="og:description" content="Va vers le sud. Ne t’arrête pas."><meta property="og:url" content="https://odd-games-studio.github.io/avant-l-hiver/"><meta property="og:image" content="https://odd-games-studio.github.io/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Va vers le sud. Ne t’arrête pas.">
+<meta name="theme-color" content="#cdc6b3">
+<link rel="icon" href="../img/icone.png">
+<link rel="stylesheet" href="../commun.css"><link rel="stylesheet" href="../foret.css"><link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calme' : 'marche')</script>
+</head>
+<body>
+<a class="saut" href="#sud">Aller droit au sud, pour jouer</a>
+<div id="scene" aria-hidden="true"><div class="foret"></div><div id="nuit"></div><canvas id="flocons"></canvas></div>
+<header>
+  <a class="chez" href="../index.html" aria-label="Accueil"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M4 4h14l-2 5 1 4-3 4 1 5-3 6H4z" fill="currentColor"/><path d="M21 4h7v24H15l3-6-1-5 3-4-1-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+  <nav aria-label="Les étapes"><ol>
+    <li><a href="#depart">Le départ</a></li><li><a href="#chien">Le chien</a></li><li><a href="#hiver">L’hiver</a></li><li><a href="#soir">Le soir</a></li><li><a href="#carte">La carte</a></li><li><a href="#ruine">La ruine</a></li><li><a href="#sud">Le sud</a></li>
+  </ol></nav>
+  <a class="bt petit" href="../jouer/avant-l-hiver/index.html">Jouer</a>
+</header>
+<main id="textes">
+  <section id="depart" class="etape">
+    <h1><img src="../img/hiver/titre.webp" width="2191" height="324" alt="Avant l’hiver" fetchpriority="high"></h1>
+    <p class="grand marche-seul">Ne t’arrête pas.</p>
+    <p class="actions"><a class="bt plein" href="../jouer/avant-l-hiver/index.html">Jouer</a><button class="bt" type="button" data-ouvre="telecharger">Télécharger</button></p>
+  </section>
+  <section id="chien" class="etape">
+    <h2>Il n’est pas à toi.</h2>
+    <div id="bandana"><canvas aria-hidden="true"></canvas><label class="lu" for="nom">Le nom du chien</label><input id="nom" maxlength="24" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button" class="lien" id="idee">Une idée ?</button></div>
+  </section>
+  <section id="hiver" class="etape">
+    <h2>Chaque pause se paie.</h2>
+  </section>
+  <section id="soir" class="etape nuit">
+    <h2>Rien ne brûle deux fois.</h2>
+    <button class="tirage" type="button" data-grande="../img/hiver/jeu-camp.webp"><img src="../img/hiver/jeu-camp.webp" width="1500" height="851" loading="lazy" alt="Le camp dans le jeu : le voyageur et le chien près du feu, devant une couverture brodée."></button>
+  </section>
+  <section id="carte" class="etape">
+    <h2>Par où passer&nbsp;?</h2>
+    <button class="tirage" type="button" data-grande="../img/hiver/jeu-carte.webp"><img src="../img/hiver/jeu-carte.webp" width="1500" height="994" loading="lazy" alt="La carte du jeu, dessinée à la main."></button>
+  </section>
+  <section id="ruine" class="etape">
+    <h2>D’autres sont passés.</h2>
+  </section>
+  <section id="sud" class="etape">
+    <h2>Et au sud&nbsp;?</h2>
+    <p class="actions"><a class="bt plein" href="../jouer/avant-l-hiver/index.html">Jouer</a><button class="bt" type="button" data-ouvre="telecharger">Télécharger</button></p>
+    <p class="autre"><a href="../une-belle-mort/index.html">Une belle mort</a></p>
+  </section>
+</main>
+<dialog id="telecharger" aria-labelledby="t-tel">
+  <h2 id="t-tel">Emporter le jeu</h2>
+  <p>Sans Internet, il marche aussi. Avec, il se met à jour tout seul.</p>
+  <ul class="versions">
+    <li><a data-sys="mac-apple" href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/avant-l-hiver-mac-puce-apple.zip" download><b>Mac</b> puce Apple (M1 et après)<i>121 Mo</i></a></li>
+    <li><a data-sys="mac-intel" href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/avant-l-hiver-mac-intel.zip" download><b>Mac</b> processeur Intel<i>129 Mo</i></a></li>
+    <li><a data-sys="windows" href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/avant-l-hiver-windows.zip" download><b>Windows</b> 10 et 11<i>159 Mo</i></a></li>
+  </ul>
+  <details><summary>L’ordinateur refuse de l’ouvrir ?</summary><p>C’est une version de test, pas encore signée. Sur Mac : ferme le message, puis va dans Réglages Système, Confidentialité et sécurité, tout en bas, « Ouvrir quand même ». Sur Windows : « Informations complémentaires », puis « Exécuter quand même ».</p></details>
+  <button class="bt" type="button" data-ferme>Fermer</button>
+</dialog>
+<dialog id="grande" class="image" aria-label="Image du jeu"><img src="data:," alt=""><button class="bt" type="button" data-ferme>Fermer</button></dialog>
+<script type="module" src="route.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+@import url(polices/polices.css);
+@view-transition{navigation:auto}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased}
+img,canvas{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.saut{position:fixed;left:16px;top:-80px;z-index:90;background:#f3ead4;color:#2c1f1a;padding:10px 16px;border-radius:3px}
+.saut:focus{top:16px}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(18,13,13,.74)}
+dialog.image{max-width:min(1500px,calc(100vw - 32px));background:none;text-align:center}
+dialog.image img{max-width:100%;max-height:calc(100dvh - 100px);width:auto;height:auto;margin:0 auto 14px}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Une belle mort</title>
+<meta property="og:title" content="Une belle mort"><meta property="og:description" content="Ton chef va mourir."><meta property="og:url" content="https://odd-games-studio.github.io/une-belle-mort/"><meta property="og:image" content="https://odd-games-studio.github.io/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ton chef va mourir.">
+<meta name="theme-color" content="#0f1d28">
+<link rel="icon" href="../img/icone-mort.png">
+<link rel="stylesheet" href="../commun.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#jouer">Aller droit à la fin, pour jouer</a>
+<div id="film" aria-hidden="true"><canvas id="mer"></canvas><canvas id="air"></canvas></div>
+<header><a class="chez" href="../index.html" aria-label="Accueil"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M4 4h14l-2 5 1 4-3 4 1 5-3 6H4z" fill="currentColor"/><path d="M21 4h7v24H15l3-6-1-5 3-4-1-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a class="bt petit" href="../jouer/une-belle-mort/index.html">Jouer</a></header>
+<p id="age" aria-hidden="true"><span class="qui">Arne</span><b>20 ans</b></p>
+<main>
+  <section id="aube" data-t="0" class="jour">
+    <h1>Une belle<br>mort</h1>
+    <p class="grand">Ton chef va mourir.</p>
+    <p class="actions"><a class="bt or" href="../jouer/une-belle-mort/index.html">Jouer</a><button class="bt" type="button" data-ouvre="telecharger">Télécharger</button></p>
+  </section>
+  <section id="village" data-t=".20" class="jour">
+    <h2>Quinze hivers.</h2>
+    <div class="carte brune"><button class="table" type="button" data-grande="../img/mort/table.webp"><img src="../img/mort/table.webp" width="1400" height="788" loading="lazy" alt="La table du jeu : les habitants en bas, les lieux au milieu, la flotte ennemie en haut."></button></div>
+  </section>
+  <section id="vie" data-t=".36" class="jour large">
+    <h2>Ce qu’il fait, il le devient.</h2>
+    <p class="grand">Arne a six hivers. Dépense-les.</p>
+    <div id="faits" role="group" aria-label="Les hauts faits d’Arne"></div>
+    <p class="bilan"><span id="bilan" aria-live="polite"></span> <button type="button" class="lien" id="refaire" hidden>Recommencer sa vie</button></p>
+  </section>
+  <section id="voisins" data-t=".51">
+    <h2>Les voisins se souviennent.</h2>
+    <div class="carte violette"><img src="../img/mort/voisins.webp" width="1200" height="675" loading="lazy" alt="Le chef du Clan du Sanglier devant sa maison, sur son île."></div>
+  </section>
+  <section id="mur" data-t=".66">
+    <h2>Un hiver, ils viennent.</h2>
+    <div class="carte rouge"><img src="../img/mort/mur.webp" width="1200" height="675" loading="lazy" alt="Trois guerriers ennemis derrière la palissade du village."></div>
+  </section>
+  <section id="mort" data-t=".81">
+    <h2>Comment meurt-il&nbsp;?</h2>
+    <div class="choix" role="group" aria-label="La mort d’Arne"><button type="button" class="bt" data-mort="combat" aria-pressed="false">L’arme à la main</button><button type="button" class="bt" data-mort="lit" aria-pressed="false">Dans son lit</button><button type="button" class="bt" data-mort="mensonge" aria-pressed="false">Dans son lit, mais le skald ment</button></div>
+    <div id="stele" aria-live="polite"></div>
+  </section>
+  <section id="destins" data-t=".925">
+    <h2>Six destins. Un seul suffit.</h2>
+    <ul class="destins"><li>Tenir bon</li><li>Le banquet d’Odin</li><li>Le trône d’or</li><li>La grande lignée</li><li>Le sang des trônes</li><li>Rois des mers</li></ul>
+  </section>
+  <section id="jouer" data-t="1">
+    <h2 id="fin">On chante encore Arne.</h2>
+    <p class="actions"><a class="bt or" href="../jouer/une-belle-mort/index.html">Jouer</a><button class="bt" type="button" data-ouvre="telecharger">Télécharger</button></p>
+    <p class="autre"><a href="../avant-l-hiver/index.html">Avant l’hiver</a></p>
+  </section>
+</main>
+<dialog id="telecharger" aria-labelledby="t-tel">
+  <h2 id="t-tel">Emporter le jeu</h2>
+  <p>Sans Internet, il marche aussi. Avec, il se met à jour tout seul.</p>
+  <ul class="versions">
+    <li><a data-sys="mac-apple" href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/une-belle-mort-mac-puce-apple.zip" download><b>Mac</b> puce Apple (M1 et après)<i>121 Mo</i></a></li>
+    <li><a data-sys="mac-intel" href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/une-belle-mort-mac-intel.zip" download><b>Mac</b> processeur Intel<i>128 Mo</i></a></li>
+    <li><a data-sys="windows" href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/une-belle-mort-windows.zip" download><b>Windows</b> 10 et 11<i>159 Mo</i></a></li>
+  </ul>
+  <details><summary>L’ordinateur refuse de l’ouvrir ?</summary><p>C’est une version de test, pas encore signée. Sur Mac : ferme le message, puis va dans Réglages Système, Confidentialité et sécurité, tout en bas, « Ouvrir quand même ». Sur Windows : « Informations complémentaires », puis « Exécuter quand même ».</p></details>
+  <button class="bt" type="button" data-ferme>Fermer</button>
+</dialog>
+<dialog id="grande" class="image" aria-label="Image du jeu"><img src="data:," alt=""><button class="bt" type="button" data-ferme>Fermer</button></dialog>
+<script type="module" src="saga.js"></script>
+</body>
+</html>
