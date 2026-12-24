@@ -24,6 +24,7 @@ export const LECONS = {
     { t: 'Et le lecteur a maintenant <b>une envie</b>. Comble-la, et la bougie remonte.', ou: () => ['#lecteur'], b: 'Compris' },
   ],
   choix4: [{ t: "Tu peux <b>laisser une case vide</b> : le livre l'écrira seul. Le lecteur adore être surpris, mais les dangers du livre sont plus forts.", ou: () => ['zone', 2], b: 'Compris' }],
-  choix5: [{ t: 'Le livre ne retient que <b>trois signets</b>. Un <b class="r">signet rouge</b> jamais rappelé attend devant la mer, et la rend plus forte.', ou: g => g.signets() ? ['signets'] : ['mer'], b: 'Compris' }],
+  choix5: [{ t: 'Le livre ne retient que <b>trois signets</b>. Un <b class="r">signet rouge</b> jamais rappelé attend devant la mer, et la rend plus forte.', ou: g => g.signets() ? ['signets'] : ['mer'], b: 'Compris' },
+    { t: "Une page t'encombre ? <b>Brûle-la à la bougie</b> : fais-la glisser sur la flamme. Une autre arrive, mais la mer monte. Une seule par lecture.", ou: () => ['bougie'], b: 'Compris' }],
   choix6: [{ t: "Devant la mer, <b>un seul signet</b> entrera dans la dernière phrase. <b class=\"b\">Un ami gardé jusque-là compte double.</b> Le meilleur est écrit sous la mer.", ou: () => ['mer'], b: 'Compris' }, { t: 'Tu sais tout. Les dangers grandissent jusqu\'au bout. <b>À toi d\'écrire la fin.</b>', b: 'Écrire' }],
 };

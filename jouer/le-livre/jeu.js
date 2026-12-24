@@ -1,5 +1,5 @@
-import { DERNIERES, apport, meilleur, phrase, versLaMer, auChien, ECHOS, echoDe, pireSeul, PAGES, FILS, TRACES, LIEUX, ENVIES, LECTEURS, VERSION, blancPermis, jouerDouble, reglesDe, envieDe, nouvellePartie, copie, traverser, finDouble, devantLaMer, forceDe } from './regles.js';
-import { raconter, TITRES } from './histoire.js';
+import { DERNIERES, apport, meilleur, phrase, versLaMer, auChien, ECHOS, echoDe, pireSeul, PAGES, FILS, TRACES, LIEUX, ENVIES, LECTEURS, VERSION, blancPermis, feuPermis, prixFeu, bruler, jouerDouble, reglesDe, envieDe, nouvellePartie, copie, traverser, finDouble, devantLaMer, forceDe } from './regles.js';
+import { raconter, TITRES, CENDRES } from './histoire.js';
 import { LECONS } from './tuto.js';
 import * as V from './scene3d.js';
 const $ = s => document.querySelector(s), { ENCRE, DOUX, ROUGE, BLEU, pause } = V;
@@ -25,6 +25,7 @@ const AIDES = [
   "Les signets devant le livre sont ce qui peut revenir. Une page du même lieu les rappelle. Plus ils attendent, plus ils sont forts. Mais le livre n'en retient que PLACES.",
   "La bougie, c'est la patience du lecteur. Elle brûle à chaque lecture. Dessous, ce qu'il voudrait lire cette fois.",
   "Tu peux laisser une case vide : le livre l'écrira seul. Le lecteur sera surpris, mais les dangers du livre sont plus forts.",
+  "Une page t'encombre ? Fais-la glisser sur la bougie : elle brûle, une autre arrive. Mais la mer monte.",
   "Devant la mer, un seul signet entrera dans la dernière phrase. Un ami gardé jusque-là compte double. Les signets rouges oubliés l'attendent.",
   "Les dangers grandissent avec le livre. La montagne ne rappelle personne.",
 ];
@@ -44,7 +45,7 @@ function commencer(reprise, tuto = livres === 0) {
   const q = new URLSearchParams(location.search), g = q.get('graine'), qui = tuto ? 'soir' : LECTEURS[q.get('lecteur')] ? q.get('lecteur') : liste('livre.lecteur')[0] || 'soir';
   e = nouvellePartie(g ? +g : (Math.random() * 2 ** 32) >>> 0, reglesDe(qui), tuto ? ['loup', 'auberge', 'epee', 'clairiere', 'brigands', 'incendie', 'vieille', 'riviere'] : null, !tuto && !g && lu('livre.chien') === 1); e.tuto = tuto;
   const p = reprise === true && !g && !q.get('lecteur') ? gardee() : null; if (p) { e = p.e; if (p.trois) jouerDouble(e, p.trois, false); }
-  uid = e.main.map(() => prochain++); cases = [null, null, null]; affiche = []; survol = null; coup = null; phase = 'choix';
+  uid = e.main.map(() => prochain++); cases = [null, null, null]; affiche = []; survol = null; coup = null; feu = false; V.attiser(1); phase = 'choix';
   document.body.className = ''; $('#fin').className = ''; V.remettre(saison()).then(etiquette); V.asseoir(e.R.lecteur); V.montrerMain(true); V.presser(false); dessiner(); signale('debut'); if (e.fin) return finir(devantLaMer(e)); if (e.rivage) return rivage(); sauver();
 }
 const vides = () => cases.filter(k => k == null).length, pret = () => vides() <= (blancPermis(e) ? 1 : 0); // une case peut rester vide : le livre l'écrira
@@ -107,10 +108,16 @@ function etat(s, a) {
   $('#etat').innerHTML = `<span class="n" id="vie"><svg viewBox="0 0 24 22"><path d="M12 21C5 15 1 11.500 1 6.700 1 3.300 3.600 1 6.700 1 9 1 11 2.200 12 4.200 13 2.200 15 1 17.300 1 20.400 1 23 3.300 23 6.700 23 11.500 19 15 12 21z"/></svg><b>${s.vie}</b>${vers(s.vie, a?.vie)}<i>vie : à 0, il meurt</i></span><span class="n" id="courage"><b class="rond">${s.courage}</b>${vers(s.courage, a?.courage)}<i>courage : sa force</i></span><div class="traces">${t.join('')}</div>`;
   V.traces({ ...s.traces, epee: (phase === 'lecture' ? affiche : e.fils).some(f => f.type === 'epee') });
 }
-let comble = false;
+let comble = false, feu = false; // feu : on choisit la page à brûler
+const LE = id => bas(PAGES[id].nom);
+function motFeu() { if (phase !== 'choix' && phase !== 'feu') return ''; return feuPermis(e) ? `<button id="feu" class="${feu ? 'oui' : ''}" aria-pressed="${feu}">${feu ? 'Quelle page ?' : 'Brûler une page'}<small>la mer +${prixFeu(e)}</small></button>` : ''; }
+const allume = v => { feu = v && phase === 'choix' && feuPermis(e); V.attiser(feu ? 1.35 : 1); apercu(); };
+async function auFeu(k) { feu = false; const i = cases.indexOf(k); if (phase !== 'choix' || !feuPermis(e) || !permis(k)) { V.attiser(1); if (i >= 0) V.dresser(i, e.main[k]); return dessiner(); }
+  if (i >= 0) { cases[i] = null; V.plier(i); } survol = null; V.survoler(null); apercu(); phase = 'feu'; const id = e.main[k], p = V.bruler(k); signale('feu', { id });
+  bruler(e, k); uid[k] = prochain++; $('#dit').textContent = `${PAGES[id].nom} : brûlé. ${CENDRES[id]}`; dessiner(); await p; phase = 'choix'; dessiner(); sauver(); }
 function lecteur(v, apres, plein, doute) {
   const mal = (plein || doute) && apres <= 1, w = ENVIES[envieDe(e)]; V.bougie(v, apres, mal); V.envie(v);
-  $('#lecteur').innerHTML = `<div class="nom">${lecteurDe().qui} <b>${v}</b>${apres == null || apres === v ? '' : ` <span class="${mal ? 'alerte' : ''}">→ ${apres}${doute ? ' ?' : ''}</span>`}</div>−${e.R.brule[e.tour - 1]} par lecture${w ? `<div class="envie ${comble ? 'comble' : ''}">${comble ? 'comblé' : (lecteurDe().elle ? 'elle' : 'il') + ' voudrait'}<br>${w.dit}&nbsp;<b>+${w.vaut}</b></div>` : ''}`; etiquette();
+  $('#lecteur').innerHTML = `<div class="nom">${lecteurDe().qui} <b>${v}</b>${apres == null || apres === v ? '' : ` <span class="${mal ? 'alerte' : ''}">→ ${apres}${doute ? ' ?' : ''}</span>`}</div>−${e.R.brule[e.tour - 1]} par lecture${w ? `<div class="envie ${comble ? 'comble' : ''}">${comble ? 'comblé' : (lecteurDe().elle ? 'elle' : 'il') + ' voudrait'}<br>${w.dit}&nbsp;<b>+${w.vaut}</b></div>` : ''}${motFeu()}`; etiquette();
 }
 function etiquette() { const [x, y] = V.ecran(-10.7, 0, .1); $('#lecteur').style.left = Math.max($('#lecteur').offsetWidth / 2 + 5, x) + 'px'; $('#lecteur').style.top = y + 'px'; }
 function mer(s, vrai, ecrite) { const d = vrai || s?.mer || devantLaMer(s ? s.c : e); V.texteMer([{ t: 1.02, i: 1, apres: .5, s: [[ecrite ? ' ' : 'Il meurt devant la mer.', ENCRE]] }, { t: 1.2, s: [['la mer', DOUX], [d.force, ENCRE, 1]] }, ...(d.poids ? [{ t: .8, s: [[`dont dettes ${d.poids}`, ROUGE]] }] : []), { t: 1.2, s: [['lui', DOUX], [d.lui, ENCRE, 1]] }, { t: .8, s: [[`vie ${s ? s.c.vie : e.vie} + courage ${s ? s.c.courage : e.courage}`, DOUX]] }, ...promesse(s, d)]); }
@@ -127,13 +134,14 @@ function dessiner() {
 }
 const bouton = () => { const b = $('#lire'); b.innerHTML = phase === 'lecture' ? 'Plus vite' : phase === 'choix' && vides() === 1 && pret() ? 'Lire<small>avec une case vide</small>' : phase === 'lu' ? (e.tour === e.R.tours ? 'La dernière page' : 'Tourner la page') : phase === 'rivage' ? (choisi ? 'Vers la mer' : 'Y aller seul') : 'Lire'; b.disabled = !(phase === 'lu' || phase === 'rivage' || phase === 'lecture' && !presse || phase === 'choix' && pret()); };
 function apercu() {
-  if (phase !== 'choix') return;
+  if (phase !== 'choix') return phase === 'feu' ? (etat(e), lecteur(e.bougie), mer()) : undefined;
   const ks = [...cases], fant = survol != null && libre(survol) ? ks.indexOf(null) : -1; if (fant >= 0) ks[fant] = survol;
   const s = essai(ks), pose = ks.some(k => k != null);
   comble = s.c.vu.comble && pose && !s.plein || s.plein && s.evs.some(l => l?.some(ev => ev.envie));
   const seul = s.blanc >= 0 && survol == null; etat(e, pose ? s.c : null); lecteur(e.bougie, !pose ? null : seul ? Math.max(0, Math.min(e.R.bougieMax, s.avant + e.R.blanche) - e.R.brule[e.tour - 1]) : s.plein && s.c.fin !== 'mort' ? s.c.bougie : s.avant, s.plein, seul); mer(pose ? s : null);
   const fin = !s.plein ? null : s.c.fin === 'referme' ? [`${maj(lecteurDe().qui)} refermera le livre.`, ROUGE, 1] : s.mer ? [s.mer.gagne ? s.mer.avec ? `Avec ${bas(FILS[s.mer.avec.type].nom)}, elle mentira.` : 'La dernière page mentira.' : 'La dernière page dira vrai.', s.mer.gagne ? BLEU : ROUGE, 1] : null;
   ks.forEach((k, i) => { let l = s.evs[i] ? prevision(e.main[k], s.evs[i]) : []; if (i === 2 && fin && s.evs[i]) l = [...l, [fin]]; if (!pose && i === 0 && e.tour === 1) l = (lecteurDe().dit.length ? [`${lecteurDe().un} lit ce soir.`, ...lecteurDe().dit] : ['Un homme de papier traverse ce livre.', "Il ne t'entend pas.", 'Tu écris ce qui lui arrive.']).map((x, n) => ({ t: 1.12, apres: n ? .16 : .3, s: [[x, ENCRE, !n && lecteurDe().dit.length]] })); 
+    const br = e.brulees.at(-1); if (br?.tour === e.tour && i === ks.indexOf(null) && !(seul && i === s.blanc)) l = [{ t: 1.12, apres: .3, s: [[CENDRES[br.id], DOUX]] }];
     if (seul && i === s.blanc) l = [{ t: 1.12, s: [['?', ENCRE, 1]] }, [['Vide, le livre', DOUX]], [["l'écrira seul.", DOUX]], [['au pire : danger ' + pireSeul(e), ROUGE]], [['lecteur +' + e.R.blanche, BLEU]]]; else if (seul && i > s.blanc && k != null) l = [{ t: 1.12, s: [[PAGES[e.main[k]].nom, ENCRE, 1]] }, [['selon ce qui', DOUX]], [["s'écrira avant", DOUX]]];
     V.texte(i, l, i === fant ? .6 : 1); });
 }
@@ -149,7 +157,7 @@ let presse = false, luA = 0; const hate = () => { presse = true; V.presser(true)
 async function lire() {
   if (phase === 'rivage') return versMer();
   if (phase === 'lecture') return hate(); if (phase === 'lu') return performance.now() - luA > 350 && suite(); if (phase !== 'choix' || !pret()) return;
-  phase = 'lecture'; calme(); lecon(); sauver(cases.map(k => k == null ? null : e.main[k])); survol = null; V.survoler(null); affiche = [...e.fils]; comble = false;
+  phase = 'lecture'; feu = false; V.attiser(1); calme(); lecon(); sauver(cases.map(k => k == null ? null : e.main[k])); survol = null; V.survoler(null); affiche = [...e.fils]; comble = false;
   const ids = cases.map(k => k == null ? null : e.main[k]); [0, 1, 2].forEach(i => V.texte(i, [])); dessiner(); etat(e); lecteur(e.bougie); mer();
   for (let i = 0; i < 3 && !e.fin; i++) {
     await V.marcher(V.ZX[i] - .75);
@@ -202,7 +210,7 @@ function finir(m) {
   const rev = [...e.revenus].sort((a, b) => b.n - a.n).slice(0, 3).map(r => li(r.type, `${r.de ? `page ${r.de}` : 'une autre histoire'} → page ${r.a}, ${r.rive ? (FILS[r.type].bon ? FILS[r.type].sur === 'mer' ? `la mer −${r.n}` : `+${r.n} devant la mer` : 'réglé devant la mer') : FILS[r.type].effet(r.n)}`)).join(''), reste = [...e.perdus.filter(f => f.tombe), ...e.fils].slice(0, 4).map(f => `<span class="${FILS[f.type].bon ? '' : 'd'}">${FILS[f.type].nom.toLowerCase()}</span>`).join(', ');
   const reste0 = e.chien && e.fin !== 'gagne'; if (!e.tuto) garde('livre.chien', reste0 ? 1 : 0);
   const H = raconter(e), deja = lire0('livre.titres'), neuf = !deja.includes(H.titre); if (neuf) { deja.push(H.titre); garde('livre.titres', JSON.stringify(deja)); } const mots = lire0('livre.phrases'); if ((e.fin === 'gagne' || e.fin === 'mer') && !mots.includes(phrase(e))) { mots.push(phrase(e)); garde('livre.phrases', JSON.stringify(mots)); }
-  $('#fin').innerHTML = `<h1>${T}</h1><p>${pq}</p><h2 class="titre">« ${H.titre} »</h2><p class="recit">${H.phrases.join(' ')}</p><p class="neuf">${neuf ? 'Une histoire que tu n\'avais jamais écrite.' : 'Tu avais déjà écrit cette histoire, autrement.'} </p><p class="compte">Histoires <b>${deja.length}</b> sur ${TITRES}${mots.length ? ` · Dernières phrases <b>${mots.length}</b> sur ${Object.keys(DERNIERES).length * 2}` : ''}${lire0('livre.echos').length ? ` · Échos <b>${lire0('livre.echos').length}</b> sur ${Object.keys(ECHOS).length}` : ''}</p><div class="liste">${rev ? `<h2>Ce qui est revenu</h2><ul>${rev}</ul>` : "<h2>Rien n'est revenu.</h2>"}${reste ? `<p class="reste"><b>Jamais revenu :</b> ${reste}.</p>` : ''}</div><div class="suivant">${reste0 ? `<i>Le chien est resté ${e.avec?.type === 'chien' ? 'devant la mer' : 'sur la route'}. Il attend le suivant.</i><br>` : e.chien ? '<i>Le chien s\'est couché devant la mer, à côté de lui.</i><br>' : ''}<b>${N.un} ouvre le livre à son tour.</b>${N.dit.length ? ' ' + N.dit.join(' ') : ''}${vecu ? `<br><i>Il a vécu pour ${vecu} lecteur${vecu > 1 ? 's' : ''} sur ${Object.keys(LECTEURS).length}.</i>` : ''}</div><button id="encore">Recommencer</button>`; $('#fin').className = 'la' + (e.fin === 'referme' || e.fin === 'mort' && (e.page - 1) % 3 < 2 ? ' droite' : ''); $('#encore').onclick = () => commencer(false, false);
+  $('#fin').innerHTML = `<h1>${T}</h1><p>${pq}</p><h2 class="titre">« ${H.titre} »</h2><p class="recit">${H.phrases.join(' ')}</p><p class="neuf">${neuf ? 'Une histoire que tu n\'avais jamais écrite.' : 'Tu avais déjà écrit cette histoire, autrement.'} </p><p class="compte">Histoires <b>${deja.length}</b> sur ${TITRES}${mots.length ? ` · Dernières phrases <b>${mots.length}</b> sur ${Object.keys(DERNIERES).length * 2}` : ''}${lire0('livre.echos').length ? ` · Échos <b>${lire0('livre.echos').length}</b> sur ${Object.keys(ECHOS).length}` : ''}</p><div class="liste">${rev ? `<h2>Ce qui est revenu</h2><ul>${rev}</ul>` : "<h2>Rien n'est revenu.</h2>"}${reste ? `<p class="reste"><b>Jamais revenu :</b> ${reste}.</p>` : ''}${e.brulees.length ? `<p class="reste"><b>Brûlé :</b> ${e.brulees.slice(0, 5).map(b => LE(b.id)).join(', ')}.</p>` : ''}</div><div class="suivant">${reste0 ? `<i>Le chien est resté ${e.avec?.type === 'chien' ? 'devant la mer' : 'sur la route'}. Il attend le suivant.</i><br>` : e.chien ? '<i>Le chien s\'est couché devant la mer, à côté de lui.</i><br>' : ''}<b>${N.un} ouvre le livre à son tour.</b>${N.dit.length ? ' ' + N.dit.join(' ') : ''}${vecu ? `<br><i>Il a vécu pour ${vecu} lecteur${vecu > 1 ? 's' : ''} sur ${Object.keys(LECTEURS).length}.</i>` : ''}</div><button id="encore">Recommencer</button>`; $('#fin').className = 'la' + (e.fin === 'referme' || e.fin === 'mort' && (e.page - 1) % 3 < 2 ? ' droite' : ''); $('#encore').onclick = () => commencer(false, false);
 }
 
 // --- souris et clavier ---
@@ -211,18 +219,20 @@ const poser = (k, i = cases.indexOf(null)) => { const de = cases.indexOf(k), ran
 const retirer = k => laLecon()?.range ? (permis(null), V.dresser(cases.indexOf(k), e.main[k]), dessiner()) : change(() => { const i = cases.indexOf(k); if (i >= 0) cases[i] = null; });
 let tire = null; const toile = $('#toile');
 const quoi = ev => { const s = V.sous(ev); return s.carte != null ? { k: s.carte } : s.case != null && cases[s.case] != null ? { k: cases[s.case] } : s; };
-toile.addEventListener('pointerdown', ev => { if (phase === 'lecture') return hate(); if (phase === 'rivage') { const f = e.fils.find(f => f.cle === V.sous(ev).signet); return f && prendre(f); } if (phase !== 'choix' || ev.button) return; const { k } = quoi(ev); if (k != null) { tire = { k, x: ev.clientX, y: ev.clientY, bouge: false }; toile.setPointerCapture(ev.pointerId); } });
+toile.addEventListener('pointerdown', ev => { if (phase === 'lecture') return hate(); if (phase === 'rivage') { const f = e.fils.find(f => f.cle === V.sous(ev).signet); return f && prendre(f); } if (phase !== 'choix' || ev.button) return; const { k } = quoi(ev); if (k == null) return void (V.surBougie(ev) && feuPermis(e) && permis(null) ? allume(!feu) : feu && allume(false)); if (k != null) { tire = { k, x: ev.clientX, y: ev.clientY, bouge: false }; toile.setPointerCapture(ev.pointerId); } });
 toile.addEventListener('pointermove', ev => {
-  if (tire) { if (!tire.bouge && Math.hypot(ev.clientX - tire.x, ev.clientY - tire.y) < 8) return; if (!tire.bouge) { const i = cases.indexOf(tire.k); if (i >= 0) V.plier(i); } tire.bouge = true; V.tenir(tire.k, ev); return V.viser(V.caseSous(ev)); }
+  if (tire) { if (!tire.bouge && Math.hypot(ev.clientX - tire.x, ev.clientY - tire.y) < 8) return; if (!tire.bouge) { const i = cases.indexOf(tire.k); if (i >= 0) V.plier(i); } tire.bouge = true; V.tenir(tire.k, ev); const f = feuPermis(e) && V.surBougie(ev); if (f && survol != null) { survol = null; apercu(); } V.attiser(f ? 1.9 : feuPermis(e) ? 1.3 : 1); dire(f ? `Brûler ${LE(e.main[tire.k])} : une autre page arrive, la mer +${prixFeu(e)}.` : '', ev); return V.viser(f ? -1 : V.caseSous(ev)); }
   if (phase === 'rivage') { const c = V.sous(ev).signet, f = e.fils.find(f => f.cle === c) || null; toile.style.cursor = f ? 'pointer' : ''; if (f !== vise) { vise = f; derniere(); } return; }
   if (phase !== 'choix') { toile.style.cursor = ''; return; }
-  const q = quoi(ev), k = q.k ?? null; toile.style.cursor = k != null ? 'pointer' : ''; bulle(q.signet, ev);
+  const q = quoi(ev), k = q.k ?? null; const pf = k == null && q.signet == null && feuPermis(e) && V.surBougie(ev); toile.style.cursor = k != null || pf ? 'pointer' : ''; if (pf || feu && k != null) dire(feu && k != null ? `Brûler ${LE(e.main[k])} ? La mer +${prixFeu(e)}.` : 'Une fois par lecture : donne une page à la flamme, une autre arrive.', ev); else bulle(q.signet, ev);
   const seuls = laLecon()?.seul, s = k != null && libre(k) && (!seuls || seuls.includes(e.main[k])) ? k : null; if (s !== survol) { survol = s; V.survoler(s); V.eclairer(s != null ? PAGES[e.main[s]].lieu : null); apercu(); }
 });
 toile.addEventListener('pointerup', ev => { if (!tire) return; const { k, bouge } = tire; tire = null; V.viser(-1);
-  if (!bouge) return libre(k) ? poser(k) : retirer(k);
-  V.tenir(null); const i = V.caseSous(ev), de = cases.indexOf(k); if (i >= 0 && i !== de) poser(k, i); else if (i >= 0) { V.dresser(i, e.main[k]); dessiner(); } else if (de >= 0) retirer(k); else dessiner(); });
-toile.addEventListener('pointercancel', () => { if (tire) { const i = cases.indexOf(tire.k); V.tenir(null); V.viser(-1); if (i >= 0) V.dresser(i, e.main[tire.k]); tire = null; dessiner(); } });
+  V.attiser(feu ? 1.35 : 1); $('#bulle').style.opacity = 0; if (!bouge) return feu ? auFeu(k) : libre(k) ? poser(k) : retirer(k);
+  if (feuPermis(e) && V.surBougie(ev)) return auFeu(k); V.tenir(null); const i = V.caseSous(ev), de = cases.indexOf(k); if (i >= 0 && i !== de) poser(k, i); else if (i >= 0) { V.dresser(i, e.main[k]); dessiner(); } else if (de >= 0) retirer(k); else dessiner(); });
+toile.addEventListener('pointercancel', () => { if (tire) { const i = cases.indexOf(tire.k); V.tenir(null); V.viser(-1); V.attiser(1); if (i >= 0) V.dresser(i, e.main[tire.k]); tire = null; dessiner(); } });
+function dire(t, ev) { const b = $('#bulle'); b.style.opacity = t ? 1 : 0; if (t) { b.textContent = t; b.style.left = Math.min(innerWidth - 270, ev.clientX + 18) + 'px'; b.style.top = Math.max(6, ev.clientY - 74) + 'px'; } }
+$('#lecteur').addEventListener('click', ev => { if (ev.target.closest('#feu') && permis(null)) allume(!feu); });
 function bulle(cle, ev) { const f = cle != null && e.fils.find(f => f.cle === cle), b = $('#bulle'); b.style.opacity = f ? 1 : 0; if (f) { const F = FILS[f.type]; const amis = Object.values(FILS).filter(x => x.connait === f.type).map(x => x.nom); b.textContent = f.type === 'chien' ? `${f.page ? `Écrit page ${f.page}.` : 'Il était là avant la première page.'} Si le héros tombe, il le relève. Plus ils marchent ensemble, plus il lui rend de vie.` : `Écrit page ${f.page}. Une page « ${LIEUX[F.lieu]} » le rappelle. ${F.bon ? (F.connait ? `Connaît : ${FILS[F.connait].nom.toLowerCase()}.` : '') + " Gardé jusqu'à la mer, il compte double." : `Sinon, il attend devant la mer.${amis.length ? ` Peut l'effacer : ${amis.join(', ').toLowerCase()}.` : ''}`}`; b.style.left = Math.min(innerWidth - 270, ev.clientX + 14) + 'px'; b.style.top = ev.clientY - 66 + 'px'; } }
 $('#lire').onclick = lire; $('#info').onclick = () => regles();
 // Les règles, sur une seule feuille. « ? » l'ouvre, Échap la ferme.
@@ -231,13 +241,13 @@ function regles(v = !$('#regles').className) { const b = $('#regles'), L = lecte
 <p><b>Pose trois pages</b>, il les traverse de gauche à droite. Tout ce qui va se passer est écrit d'avance sous chaque page : change l'ordre et compare.</p>
 <p><b>Sa vie</b> : à zéro, il meurt. <b class="b">Son courage</b> (rond bleu) est sa force contre <b class="r">les dangers</b> (rond rouge). Chaque point qui manque coûte une vie. S'il est assez fort, il devient plus courageux.</p>
 <p><b class="b">Les signets</b> sont ce qui peut revenir : une page du même lieu les rappelle. Ils grandissent en attendant, mais le livre n'en retient que ${{ 3: 'trois', 5: 'cinq' }[e.R.places]}.</p>
-<p><b>Une case laissée vide</b> : le livre l'écrit seul. Le lecteur est surpris, le danger peut être plus fort.</p>
-<p><b>La bougie</b> est la patience du lecteur. À zéro, il referme le livre. Dessous, ce qu'il voudrait lire.</p>
-<p><b>Les pages se répondent</b> : la bande dorée d'une page dit après laquelle la poser. Le lecteur adore.</p>
+<p><b>Une case vide</b> : le livre l'écrit seul. Le lecteur est surpris, le danger est plus fort.</p>
+<p><b>La bougie</b> est la patience du lecteur. À zéro, il referme le livre. Une fois par lecture, tu peux <b>y brûler une page</b> : une autre arrive, mais la mer monte.</p>
+<p><b>Les pages se répondent</b> : la bande dorée dit après quelle page la poser.</p>
 <p><b>Ils se connaissent</b> : quelqu'un qui revient peut effacer une dette. Passe la souris sur un signet pour savoir qui connaît qui.</p>
 <p><b>À la fin</b>, sa vie plus son courage doivent dépasser la mer. Les <span class="r">signets rouges</span> qui restent la rendent plus forte. <b>Un seul signet</b> entre dans la dernière phrase : un ami compte double, une dette est réglée.</p>
 ${L.dit.length ? `<p><b>${L.un} lit ce soir.</b> ${L.dit.join(' ')}</p>` : ''}
-<p class="t">Souris : clique ou fais glisser une page, clique-la encore pour la reprendre. Clavier : 1 à 5, Retour arrière, ← → pour déplacer la case vide, Entrée pour lire ou accélérer.</p>
+<p class="t">Souris : clique ou fais glisser une page, clique-la encore pour la reprendre. Clavier : 1 à 5, B puis un chiffre pour brûler, Retour arrière, ← → pour déplacer la case vide, Entrée pour lire ou accélérer.</p>
 <button id="ferme">Revenir au livre</button>${phase === 'choix' ? '<button id="refaire" class="b2">Recommencer cette partie</button><button id="tuto" class="b2">Refaire le tuto</button>' : ''}`;
   for (const [q, dit, f] of [['#refaire', 'Tout effacer ? Clique encore', () => commencer()], ['#tuto', 'Quitter cette partie ? Clique encore', () => commencer(false, true)]]) { const x = $(q); if (x) x.onclick = () => x.dataset.sur ? (regles(false), f()) : (x.dataset.sur = 1, x.textContent = dit); }
   $('#ferme').onclick = () => regles(false); $('#ferme').focus({ preventScroll: true }); }
@@ -248,7 +258,7 @@ addEventListener('keydown', ev => { if (ev.metaKey || ev.ctrlKey || ev.altKey ||
   if (ev.key === '?' || ev.key === 'Escape' && $('#regles').className) return regles(); if ($('#regles').className) return;
   if (ev.key === 'Enter' || ev.key === ' ') { if (ev.target.closest?.('button')) return; ev.preventDefault(); if (phase === 'fini') return commencer(false, false); if (vueLecon?.b && phase === 'choix' && !pret()) return suivre(); return void lire(); }
   if (phase === 'rivage' && /^[1-9]$/.test(ev.key)) { const f = e.fils[+ev.key - 1]; if (f) prendre(f); return; }
-  if (phase !== 'choix' || tire) return; if (/^[1-5]$/.test(ev.key)) { const k = +ev.key - 1; if (k < e.main.length) libre(k) ? poser(k) : retirer(k); }
+  if (phase !== 'choix' || tire) return; if (/^b$/i.test(ev.key) && permis(null)) return allume(!feu); if (feu && ev.key === 'Escape') return allume(false); if (/^[1-5]$/.test(ev.key)) { const k = +ev.key - 1; if (k < e.main.length) feu ? auFeu(k) : libre(k) ? poser(k) : retirer(k); }
   if (/^Arrow(Left|Right)$/.test(ev.key) && vides() === 1) { const i = cases.indexOf(null), j = i + (ev.key === 'ArrowLeft' ? -1 : 1); if (j >= 0 && j < 3) change(() => { cases[i] = cases[j]; cases[j] = null; }); } // déplacer la case vide
   if (ev.key === 'Backspace') { const k = cases.filter(k => k != null).at(-1); if (k != null) retirer(k); } });
 window.__livre = { etat: () => e, phase: () => phase, V }; // pour les essais automatiques seulement

@@ -35,7 +35,7 @@ function image(now) {
   const dt = Math.min(60, now - der); der = now; t += dt / 1000; if (reveil > 0) reveil--;
   for (const a of [...anims]) { a.x = Math.min(1, a.x + dt * vite * RAPIDE / a.ms); a.f(a.ease(a.x)); if (a.x >= 1) { anims.delete(a); a.ok(); } }
   bougerCartes(dt); vivants.forEach(v => v(t));
-  const f = (.93 + .05 * Math.sin(t * 7.3) * Math.sin(t * 3.1) + .02 * Math.sin(t * 17)) * lueur; spot.intensity = 430 * f; halo.intensity = 46 * f; flamme.scale.set(1, .95 + .1 * Math.sin(t * 6), 1); flamme.rotation.z = .06 * Math.sin(t * 2.7);
+  const f = (.93 + .05 * Math.sin(t * 7.3) * Math.sin(t * 3.1) + .02 * Math.sin(t * 17)) * lueur; spot.intensity = 430 * f; halo.intensity = 46 * f; flamme.scale.set(faim, (.95 + .1 * Math.sin(t * 6)) * faim, faim); flamme.rotation.z = .06 * Math.sin(t * 2.7);
   if (actif) R.shadowMap.needsUpdate = true; R.render(S, cam);
 }
 function taille() { const a = innerWidth / innerHeight, h = 2 * Math.atan(Math.tan(35 * Math.PI / 360) * Math.max(1, 1.6 / a)); cam.fov = h * 180 / Math.PI; cam.aspect = a; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); secouer(); }
@@ -88,11 +88,31 @@ const anneau = new T.Mesh(new T.TorusGeometry(.62, .035, 6, 28).rotateX(Math.PI 
 const spot = new T.SpotLight(0xffdcb4, 950, 60, 1.05, .6, 1.75); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.camera.near = 1; spot.shadow.bias = -.0006; spot.shadow.normalBias = .03; spot.shadow.radius = 5; spot.target.position.set(2.5, 0, .8); S.add(spot, spot.target);
 const halo = new T.PointLight(0xffa850, 60, 16, 1.7); S.add(halo);
 const lune = new T.DirectionalLight(0xfff6ea, 1.4); lune.position.set(4, 12, 16); S.add(lune, new T.HemisphereLight(0xfafaff, 0x7a6a54, 1.2));
-let cireH = 3, lueur = 1; const hautBougie = n => .3 + n * .35;
+let cireH = 3, lueur = 1, faim = 1; const hautBougie = n => .3 + n * .35;
 function poserCire(h) { cireH = h; cire.position.y = meche.position.y = .4 + h; spot.position.set(-10.7, 1.8 + h + 2, 2.4); halo.position.set(-10.7, 1.6 + h, -1.2); }
 poserCire(hautBougie(7));
 export function bougie(n, apres = null, alerte = false) { const a = cireH, b = hautBougie(n); if (Math.abs(a - b) > .01) anime(800, k => poserCire(a + (b - a) * k)); anneau.visible = apres != null && apres !== n; anneau.position.y = .4 + hautBougie(apres ?? 0); anneau.material.color.set(alerte ? 0xff4a2a : 0xffa24a); secouer(); }
 export const eteindre = (k = .06) => { const a = lueur; flamme.visible = k > .5; return anime(1100, x => lueur = a + (k - a) * x); };
+
+// La flamme appelle la page qu'on lui tend, puis la mange. Le papier brûle d'un bord à l'autre, avec un liseré de braise.
+export const attiser = v => { faim = v; secouer(); };
+export const pointFlamme = () => { const p = flamme.getWorldPosition(new T.Vector3()); return ecran(p.x, p.y + .5, p.z); };
+export function surBougie(ev) { const [x, y] = pointFlamme(), [, b] = ecran(-10.7, 0, -.4), l = Math.abs(ecran(-9.1, 1, -1.6)[0] - ecran(-10.7, 1, -1.6)[0]); return Math.abs(ev.clientX - x) < l && ev.clientY > y - l * 1.1 && ev.clientY < b; }
+const braise = (() => { const n = 26, g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(n * 3), 3)); const m = new T.Points(g, new T.PointsMaterial({ color: 0xffa040, size: .11, transparent: true, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false })); m.visible = false; m.frustumCulled = false; S.add(m); return m; })();
+export async function bruler(k) { const c = cartes.find(c => c.k === k); if (!c) return; cartes = cartes.filter(x => x !== c); if (tenue === c) tenue = null; const m = c.m, face = m.material[4], u = { value: 0 }; S.attach(m); m.castShadow = false;
+  face.onBeforeCompile = p => { p.uniforms.feu = u; p.fragmentShader = p.fragmentShader.replace('#include <common>', `#include <common>
+uniform float feu; float gr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float br(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(gr(i), gr(i + vec2(1, 0)), f.x), mix(gr(i + vec2(0, 1)), gr(i + 1.), f.x), f.y); }`)
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+float bord = vMapUv.y * .45 + vMapUv.x * .5 + .3 * br(vMapUv * 5.) + .12 * br(vMapUv * 17.) - feu * 1.45; if (feu > 0. && bord < 0.) discard;
+if (feu > 0.) { float noir = smoothstep(.02, .2, bord), chaud = 1. - smoothstep(0., .05, bord); diffuseColor.rgb *= noir; totalEmissiveRadiance = totalEmissiveRadiance * noir + vec3(2.6, .85, .14) * chaud; }`); }; face.customProgramCacheKey = () => 'feu'; face.needsUpdate = true;
+  m.material = [0, 0, 0, 0, face, 0].map(x => x || rien); face.color.set(0x8f8573); face.emissiveIntensity = .34; // si près de la flamme, le papier blanchirait
+  const a = m.position.clone(), q = m.quaternion.clone(), t0 = m.scale.x, f = flamme.getWorldPosition(new T.Vector3()), t = 1.15, b = new T.Vector3(f.x + 1.12, f.y + .62, f.z + .3), qb = cam.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), -.16));
+  await anime(420, x => { m.position.lerpVectors(a, b, x); m.position.y += Math.sin(x * Math.PI) * .5; m.quaternion.slerpQuaternions(q, qb, x); m.scale.setScalar(t0 + (t - t0) * x); faim = 1.2 + .5 * x; });
+  const P = braise.geometry.attributes.position, d = Array.from({ length: P.count }, () => [Math.random() - .5, Math.random(), .7 + Math.random(), Math.random() * 6]); braise.visible = true;
+  await anime(1150, x => { u.value = x; lueur = 1 + .5 * Math.sin(x * Math.PI); faim = 1.7 + .8 * Math.sin(x * Math.PI) - .7 * x; d.forEach(([X, r, v, o], i) => { const y = Math.max(0, x * 1.5 - r * .5); P.setXYZ(i, b.x - .7 + x * .9 + X * 1.2 + .25 * Math.sin(o + y * 5), y > 0 ? b.y - 1 + y * 2.6 * v : -9, b.z + .1); }); P.needsUpdate = true; braise.material.opacity = 1 - x * x; }, x => x);
+  braise.visible = false; lueur = 1; faim = 1; m.removeFromParent(); face.map.dispose(); face.dispose(); secouer(); }
+const rien = new T.MeshBasicMaterial({ visible: false });
 
 // --- les mains du lecteur ---
 const mg = mainLecteur(-1), md = mainLecteur(1); mg.position.set(-8.35, H + .12, 4.7); md.position.set(8.35, H + .12, 4.7); S.add(mg, md);
@@ -224,7 +244,7 @@ export function ecran(x, y, z) { const p = new T.Vector3(x, y, z).project(cam); 
 // le rectangle que des objets occupent à l'écran : [gauche, haut, largeur, hauteur]
 const boite = (...l) => { if (!l.length) return null; const X = [], Y = [], v = new T.Vector3(); for (const m of l) { m.updateWorldMatrix(true, false); m.geometry.boundingBox || m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { v.set(x, y, z).applyMatrix4(m.matrixWorld); const p = ecran(v.x, v.y, v.z); X.push(p[0]); Y.push(p[1]); } } const g = Math.min(...X), h = Math.min(...Y); return [g, h, Math.max(...X) - g, Math.max(...Y) - h]; };
 export const boiteSignet = cle => boite(rubans.get(cle).m);
-export const boites = { carte: k => boite(cartes.find(c => c.k === k).m), main: () => boite(...cartes.filter(c => c.case < 0).map(c => c.m)), zone: i => boite(textes[i].m), deux: () => boite(textes[0].m, textes[1].m), mer: () => boite(texteM.m), signets: () => boite(...[...rubans.values()].map(r => r.m)) };
+export const boites = { carte: k => boite(cartes.find(c => c.k === k).m), main: () => boite(...cartes.filter(c => c.case < 0).map(c => c.m)), zone: i => boite(textes[i].m), deux: () => boite(textes[0].m, textes[1].m), mer: () => boite(texteM.m), signets: () => boite(...[...rubans.values()].map(r => r.m)), bougie: () => { const [x, y] = pointFlamme(), [, b] = ecran(-10.7, 0, -.4), l = Math.abs(ecran(-9.3, 1, -1.6)[0] - ecran(-10.7, 1, -1.6)[0]); return [x - l, y - l * .8, 2 * l, b - y + l * .8]; } };
 export const tete = () => { const p = lui.getWorldPosition(new T.Vector3()); return ecran(p.x, p.y + 2.75, p.z); };
 export const pointCarte = k => { const c = cartes.find(c => c.k === k), p = c.m.getWorldPosition(new T.Vector3()); return ecran(p.x, p.y, p.z); };
 export function camera(nom, ms = 1600) { const a = cam.position.clone(), b = cible.clone(), [p, q] = POSES[nom].map(v => new T.Vector3(...v)); return anime(ms, k => { cam.position.lerpVectors(a, p, k); cible.lerpVectors(b, q, k); cam.lookAt(cible); }); }

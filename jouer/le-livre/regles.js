@@ -2,14 +2,14 @@
 // Une seule règle de combat : force du danger moins courage = vies perdues.
 // S'il gagne, il prend du courage. S'il perd ou s'il épargne, la page reviendra.
 
-export const VERSION = 5; // à changer quand une partie gardée ne peut plus être reprise
+export const VERSION = 6; // à changer quand une partie gardée ne peut plus être reprise
 export const auChien = n => Math.min(5, 1 + n); // la vie qu'il rend, selon les doubles pages marchées ensemble
 export const REGLAGES = {
   tours: 7, main: 5, pose: 3,
   vie: 6, courage: 1, bougie: 7, bougieMax: 10,
   mer: 34,
   brule: [2, 3, 3, 4, 5, 5, 6],   // ce que la bougie perd à la fin de chaque double page
-  monte: [0, 1, 3, 5, 8, 11, 15],   // de combien les dangers ont grandi à chaque double page
+  monte: [0, 1, 4, 7, 10, 14, 18],   // de combien les dangers ont grandi à chaque double page
   vaut: [0, 2, 4, 7, 9, 10, 11, 12, 13, 14, 15],  // ce que vaut un fil selon le nombre de doubles pages attendues
   rive: 2,             // devant la mer, un ami qu'on a gardé compte double
   melange: 1,          // la mer monte un peu quand le livre contient les pages qui se connaissent
@@ -17,6 +17,7 @@ export const REGLAGES = {
   blanche: 1,                     // une case laissée vide : le livre écrit seul, le lecteur est surpris
   seul: [0, 1, 2, 2, 2, 2, 2],     // un danger que le livre écrit seul est plus fort : le livre veut sa fin
   pret: 2,                        // la vie que prête la vieille, même au-delà de sa vie de départ
+  feu: [1, 2, 3, 4, 5, 6, 7],     // ce que la mer gagne à chaque page brûlée : la première coûte peu, la suivante davantage
   facile: 3,                      // avec autant d'avance, il n'apprend rien et le lecteur bâille
 };
 
@@ -27,8 +28,8 @@ export const LECTEURS = {
   enfant:  { qui: "l'enfant",     un: 'Une enfant', elle: 1,        dit: ['Elle a peur pour lui.', 'Une blessure : −2.', 'Un ami qui revient : +1.'], court: "blessure −2, ami qui revient +1", R: { blessure: -2, ami: 1, sans: ['mal'] } },
   marin:   { qui: 'le marin',     un: 'Un vieux marin',    dit: ["Son livre est plein d'eau.", 'Et il sait que la mer', 'est plus forte.'], court: "plus de pages d'eau, mer plus forte", R: { plus: { riviere: 2, noye: 2, brume: 1 }, mer: 36 } },
   soldat:  { qui: 'le soldat',    un: 'Un soldat',         dit: ['Il veut des combats.', 'Un danger : +1.', 'Une page sans danger : −1.'], court: 'danger +1, page sans danger −1', R: { combat: 1, calme: -1, sans: ['calme'] } },
-  veuve:   { qui: 'la veuve',     un: 'Une veuve', elle: 1,         dit: ["Elle n'oublie rien.", 'Cinq signets, pas trois.', 'Ils grandissent deux fois plus vite.'], court: 'cinq signets, deux fois plus rapides', R: { places: 5, vieillit: 2, mer: 55 } },
-  pressee: { qui: 'la voyageuse', un: 'Une voyageuse', elle: 1,     dit: ['Elle doit repartir.', 'Cinq lectures,', 'pas sept.'], court: 'cinq lectures seulement', R: { tours: 5, mer: 25, monte: [0, 1, 4, 8, 12], brule: [2, 3, 4, 5, 6] } },
+  veuve:   { qui: 'la veuve',     un: 'Une veuve', elle: 1,         dit: ["Elle n'oublie rien.", 'Cinq signets, pas trois.', 'Ils grandissent deux fois plus vite.'], court: 'cinq signets, deux fois plus rapides', R: { places: 5, vieillit: 2, mer: 57 } },
+  pressee: { qui: 'la voyageuse', un: 'Une voyageuse', elle: 1,     dit: ['Elle doit repartir.', 'Cinq lectures,', 'pas sept.'], court: 'cinq lectures seulement', R: { tours: 5, mer: 25, monte: [0, 1, 5, 9, 14], brule: [2, 3, 4, 5, 6] } },
 };
 export const reglesDe = id => ({ ...REGLAGES, ...LECTEURS[id].R, lecteur: id });
 
@@ -193,21 +194,29 @@ export function nouvellePartie(graine, R = REGLAGES, premiere = null, attend = f
   if (!premiere && !attend && r() < .5) { const j = pioche.findIndex(x => PAGES[x].lieu === 'route' && PAGES[x].genre !== 'danger'); if (j >= 0) pioche[j] = 'chien'; }
   for (let i = pioche.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pioche[i], pioche[j]] = [pioche[j], pioche[i]]; }
   if (premiere) premiere.forEach((id, k) => { const j = pioche.indexOf(id, k); [pioche[k], pioche[j]] = [pioche[j], pioche[k]]; });
-  // la première main n'a jamais plus de trois dangers
+  // jamais deux fois la même page en main, et la première main n'a jamais plus de trois dangers
+  const neuve = (x, sauf) => !pioche.slice(0, R.main).some((y, i) => i !== sauf && y === x);
+  for (let k = 1; k < R.main; k++) if (pioche.indexOf(pioche[k]) < k) { const j = pioche.findIndex((x, i) => i >= R.main && neuve(x, k)); [pioche[k], pioche[j]] = [pioche[j], pioche[k]]; }
   for (let k = 0; k < R.main && pioche.slice(0, R.main).filter(x => PAGES[x].genre === 'danger').length > 3; k++)
-    if (PAGES[pioche[k]].genre === 'danger') { const j = pioche.findIndex((x, i) => i >= R.main && PAGES[x].genre !== 'danger'); [pioche[k], pioche[j]] = [pioche[j], pioche[k]]; }
+    if (PAGES[pioche[k]].genre === 'danger') { const j = pioche.findIndex((x, i) => i >= R.main && PAGES[x].genre !== 'danger' && neuve(x, k)); [pioche[k], pioche[j]] = [pioche[j], pioche[k]]; }
   const envies = Object.keys(ENVIES).filter(x => !R.sans?.includes(x)); for (let i = envies.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [envies[i], envies[j]] = [envies[j], envies[i]]; }
   if (premiere) envies[0] = null; // la toute première partie apprend une chose à la fois
   return { R, premiere: !!premiere, envies: [null, ...envies.slice(0, R.tours - 1)], vu: rienVu(), tour: 1, page: 0, vie: R.vie, courage: R.courage, bougie: R.bougie, mer: R.mer + (premiere ? 0 : R.melange),
-    main: pioche.splice(0, R.main), pioche, fils: attend ? [{ cle: 0, type: 'chien', n: 1, page: 0 }] : [], chien: attend, perdus: [], revenus: [], noues: [], actes: [], echos: [], traces: {}, repose: 0, appui: 0, fin: null, cle: 1 };
+    main: pioche.splice(0, R.main), pioche, fils: attend ? [{ cle: 0, type: 'chien', n: 1, page: 0 }] : [], chien: attend, perdus: [], revenus: [], noues: [], actes: [], echos: [], brulees: [], traces: {}, repose: 0, appui: 0, fin: null, cle: 1 };
 }
 
 export const copie = e => ({ ...e, main: [...e.main], pioche: [...e.pioche], fils: e.fils.map(f => ({ ...f })),
-  perdus: [...e.perdus], revenus: [...e.revenus], noues: [...e.noues], actes: [...e.actes], echos: [...e.echos], traces: { ...e.traces }, vu: { ...e.vu } });
+  perdus: [...e.perdus], revenus: [...e.revenus], noues: [...e.noues], actes: [...e.actes], echos: [...e.echos], brulees: [...e.brulees], traces: { ...e.traces }, vu: { ...e.vu } });
 
 // À la toute première partie, la case vide n'arrive qu'à la quatrième lecture, quand l'aide en parle.
 export const blancPermis = e => !e.premiere || e.tour >= 4;
 export const envieDe = e => e.envies[e.tour - 1];
+
+// Une page qu'il ne veut pas : il la donne à la bougie, une autre arrive. Une par lecture. Ce qui n'est pas écrit laisse la place à la fin : la mer monte.
+export const feuPermis = e => (!e.premiere || e.tour >= 5) && e.pioche.length > 1 && e.brulees.at(-1)?.tour !== e.tour;
+export const prixFeu = e => e.R.feu[Math.min(e.R.feu.length - 1, e.brulees.length)];
+const piocher = e => { const j = e.pioche.findIndex(x => !e.main.includes(x)); return e.pioche.splice(Math.max(0, j), 1)[0]; };
+export function bruler(e, k) { const id = e.main[k], prix = prixFeu(e); e.mer += prix; e.brulees.push({ id, tour: e.tour, prix }); e.main[k] = piocher(e); return prix; } // la nouvelle page n'est jamais celle qu'on brûle
 
 // Le pire danger que le livre puisse écrire seul à ce tour.
 export const pireSeul = e => Math.max(0, ...e.pioche.map(id => PAGES[id].force || 0)) + e.R.monte[e.tour - 1] + e.R.seul[e.tour - 1];
@@ -350,7 +359,7 @@ export function finDouble(e) {
   e.fils.forEach(f => f.n = Math.min(e.R.vaut.length - 1, f.n + (e.R.vieillit || 1)));
   if (e.tour === e.R.tours) { if (!e.fils.length) return { brule, mer: versLaMer(e) }; e.rivage = true; return { brule, rivage: true }; }
   e.tour++; e.vu = rienVu();
-  while (e.main.length < e.R.main && e.pioche.length) e.main.push(e.pioche.shift());
+  while (e.main.length < e.R.main && e.pioche.length) e.main.push(piocher(e));
   return { brule };
 }
 

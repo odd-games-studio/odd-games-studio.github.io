@@ -45,3 +45,4 @@ button:focus-visible{outline:2px solid #ffa24a;outline-offset:3px}
 #duel .envol{padding:calc(3*var(--u)) calc(11*var(--u));background:#f1e7cf;color:#2b4d61;font-size:calc(20*var(--u));border-radius:2px;box-shadow:0 4px 12px #0008;animation:envol .5s}#duel .envol.mal{color:#96321f}
 @keyframes surgit{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}}@keyframes envol{from{opacity:0;transform:translate(-50%,40%)}}
 #duel .envol.or{background:#a8701a;color:#fff6e2}
+#feu{pointer-events:auto;margin-top:calc(7*var(--u));padding:calc(4*var(--u)) calc(9*var(--u));font:inherit;line-height:1.15;position:relative;color:#f6d9a4;background:#2a1a0ff2;border:1px solid #a8743a;border-radius:3px;cursor:pointer;text-shadow:none}#feu:hover,#feu.oui{background:#a8561e;color:#fff3dc}#feu:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}#feu small{display:block;font-size:.86em;opacity:.85}
