@@ -1,8 +1,8 @@
 // Trouver son chemin : une grille, on contourne les arbres et la gorge ; le chien, lui, connaît la poutre.
-import { bord, XB, ZB, LIM } from './pays.js';
+import { bord, XB, ZB, LIM, TYPE } from './pays.js';
 const P = .4, X0 = XB - 128 * P, Z0 = LIM.s - .8, NX = 260, NZ = Math.ceil((LIM.n + 1.6 - Z0) / P);
 export class Nav { constructor(obst, chien) { const B = this.B = new Uint8Array(NX * NZ), marge = chien ? .22 : .28; this.G = new Float32Array(NX * NZ); this.D = new Int32Array(NX * NZ); this.S = new Uint16Array(NX * NZ); this.n = 0;
-    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X0 + i * P, z = Z0 + j * P; if (Math.abs(x) > LIM.x - .1 || z < LIM.s + .1 || z > LIM.n - .1 || bord(x, z) < .30) B[j * NX + i] = 1; }
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X0 + i * P, z = Z0 + j * P; if (Math.abs(x) > LIM.x - .1 || z < LIM.s + .1 || z > LIM.n - .1 || bord(x, z) < .30 && !(chien && TYPE === 'glace')) B[j * NX + i] = 1; }
     this.marge = marge; this.ajoute(obst);
     if (chien) for (let j = 0; j < NZ; j++) if (Math.abs(Z0 + j * P - ZB) < 4) B[j * NX + 128] = 0; }
   // ce qui est posé après coup se contourne aussi

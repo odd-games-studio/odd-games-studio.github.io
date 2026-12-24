@@ -1,5 +1,5 @@
 {
- "version": "0.3.0",
+ "version": "0.4.0",
  "coquille": "0.2.0",
  "fichiers": {
   "anime.js": {
@@ -23,12 +23,12 @@
    "taille": 14248
   },
   "but.js": {
-   "sha": "86d3376b5daaa3aa8aa5caca7cf25c9e386496452388e910ea705c6bad4a02ef",
-   "taille": 3799
+   "sha": "2eaaa6be7f77d67cf3f812ab459759e34d704010dd83d0b0e9f49e5a05092932",
+   "taille": 3972
   },
   "carte.js": {
-   "sha": "d03a4378c61224eb58b08933d928d4c52e821016b62ba4aecd135887bbf4e870",
-   "taille": 28281
+   "sha": "d9da32835965f27344c4be9c1caa7c648107f9b0d958d2f64acf2972efaca5f9",
+   "taille": 28759
   },
   "choses.js": {
    "sha": "baeff1305ecb3fa885a191bf6315f80d6ea83c90ea0ae87e1294bc7e3dcfd7ca",
@@ -63,16 +63,20 @@
    "taille": 27031
   },
   "hud.js": {
-   "sha": "7dfe8a76843dcb044c60925389068806250b97f847a06d2a4559cbfd85115fe8",
-   "taille": 12024
+   "sha": "21f7d11ecfa8c31660b098f84c62361490f61b489711e8c70950b7ed51674975",
+   "taille": 12252
   },
   "index.html": {
-   "sha": "47c43fe00b138cbc8230caf2bbe0e561eb2089e6018491494fa1a873f865546d",
-   "taille": 21450
+   "sha": "2f8bf1a20819b16233f3113bddb5b6d086d74637bc8fad4d219199bc3de83f37",
+   "taille": 22017
   },
   "jeu.js": {
-   "sha": "c1f9a62f14c01eff84622040e51c762c740c336dce3925ef34e5785225e694a5",
-   "taille": 83907
+   "sha": "0f06ab50eaed1507cf022946b2f7a3594c06bbc675e4f808921e0935a5be4203",
+   "taille": 86150
+  },
+  "lac.js": {
+   "sha": "86ffe95153b7c1acaa8852220f3d3ca94518b07f0cb0e021abafda43ea0ea286",
+   "taille": 12384
   },
   "lib/addons/postprocessing/Pass.js": {
    "sha": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
@@ -99,8 +103,8 @@
    "taille": 19949
   },
   "nav.js": {
-   "sha": "8c16e7623b16b192675dc17305733f5c8305ef617ba8d2f239b2cfd5fd34f461",
-   "taille": 4105
+   "sha": "1a9f46e0ca69dc1ff3d06311efcae821c02a0986023da8ea801fc5a43186f9f4",
+   "taille": 4143
   },
   "outils.js": {
    "sha": "0255bcdc9676bfa1fe7edbe3d9a0bd96cef7f2eea3e1052fa1816c3a27adf9be",
@@ -111,16 +115,16 @@
    "taille": 8106
   },
   "pays.js": {
-   "sha": "e00316714f48ff638ce9ddfc5e6c00e97f331699b135482b4d57d2f5e4eabcc4",
-   "taille": 36220
+   "sha": "a1d6ba1c74567bf68da4bc4a1eaa1d2487d543396c57042943d990b7de8a6911",
+   "taille": 38506
   },
   "perso.js": {
    "sha": "b14eb4cdd521467d4e03d696a544563a1f0281ed6699bce3034a4bf5f1800c2d",
    "taille": 21190
   },
   "sons.js": {
-   "sha": "347891a4e49e340e645e0d1949a34969606e8626aedcba031735d0b78f5fc27b",
-   "taille": 9597
+   "sha": "a4a10669eb0cb5f88ea277332d1887a3aebfe8ccd7b02f80aaec17aab69f3249",
+   "taille": 10057
   },
   "tissu.js": {
    "sha": "38e67b75482c58bc53f4553d88ebb864ad057152d3f212ec10ff286add40eec9",
@@ -131,8 +135,8 @@
    "taille": 33821
   },
   "voyage.js": {
-   "sha": "1ee5727a96cb662c45376cef958d4e2ac3e6df0c002dee7469a55b6e5a8cb50d",
-   "taille": 9241
+   "sha": "2053ccf2afa0fef3b01e305184a1dd8cc5af0db149ce4d4b5bf9a75c800e560b",
+   "taille": 10246
   }
  }
 }

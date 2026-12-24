@@ -47,4 +47,7 @@ export const mesange = (k = 0) => { const n = 2 + (Math.random() * 3 | 0), b = [
 export const hulotte = () => { const h = d => (dans, a = 1) => voix({ onde: 'sine', dans, vol: .20 * a, hauteur: [[0, 395], [.1, 420], [d, 385]], force: [[.08, 1], [d * .7, .8], [d, 0]] }); h(.55)(0); h(.18)(1.1, .6); h(.9)(1.42); };
 export const brame = () => { voix({ vol: .75, hauteur: [[0, 105], [.35, 190], [1.1, 170], [1.7, 95]], force: [[.18, .7], [.6, 1], [1.2, .8], [1.75, 0]], bouche: [[330, 2, 1], [820, 3, .55], [1500, 4, .2]], rape: .4, freqR: 33, souffle: .25 }); };
 export const herbe = () => { for (let i = 0; i < 6; i++) coup(2600 + 1500 * Math.random(), .06, .34, 'bandpass', i * .07 + .03 * Math.random()); };
+// la glace qui se fend sous les pieds, puis qui cède
+export const fend = (n = 1) => { for (let i = 0; i < 2 + n; i++) coup(1500 + 1700 * Math.random(), .05 + .03 * n, .24 + .10 * n, 'bandpass', i * .045 + Math.random() * .04); };
+export const brise = () => { fend(3); coup(170, .55, 1.7, 'lowpass', .05); coup(420, .30, 1.0, 'lowpass', .07); for (let i = 0; i < 9; i++) coup(500 + 900 * Math.random(), .18, .85 * (1 - i / 12), 'bandpass', .10 + i * .06); };
 export const craque = () => { voix({ onde: 'sine', vol: .32, hauteur: [[0, 1500], [.05, 620], [.35, 210], [.9, 150]], force: [[.004, 1], [.10, .5], [.9, 0]] }); coup(1900, .05, .22); }; // la glace qui travaille
