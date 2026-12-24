@@ -1,5 +1,5 @@
 {
- "version": "0.4.0",
+ "version": "0.4.1",
  "coquille": "0.2.0",
  "fichiers": {
   "anime.js": {
@@ -51,8 +51,8 @@
    "taille": 7311
   },
   "encre.js": {
-   "sha": "349c60c03a42524390784aa8d847744bb1925661e738e99aab9cbaba15ec811d",
-   "taille": 18130
+   "sha": "4f2dc4cf9809f208e631407685d0ca65c3c7e48ee45dc892fb496c139dddf9b3",
+   "taille": 19831
   },
   "foulard.js": {
    "sha": "1938f1f9ea36a1f1d24cf6f54f7a8dd3c3f24b1c9b9d441f8f24b021fe0da83d",
@@ -71,8 +71,8 @@
    "taille": 22017
   },
   "jeu.js": {
-   "sha": "0f06ab50eaed1507cf022946b2f7a3594c06bbc675e4f808921e0935a5be4203",
-   "taille": 86150
+   "sha": "3d6c8035e648ecbd7054b0914b0bb4bba1be2b200c5441c3a4df7d10e407e4b5",
+   "taille": 88413
   },
   "lac.js": {
    "sha": "86ffe95153b7c1acaa8852220f3d3ca94518b07f0cb0e021abafda43ea0ea286",
@@ -107,16 +107,16 @@
    "taille": 4143
   },
   "outils.js": {
-   "sha": "0255bcdc9676bfa1fe7edbe3d9a0bd96cef7f2eea3e1052fa1816c3a27adf9be",
-   "taille": 7524
+   "sha": "a3d25e30b5e8eba7d475203c674ce334f8498d4f6219854734d1e5875d33a69a",
+   "taille": 9485
   },
   "pause.js": {
    "sha": "bb1485dc420b226847783eea4f3b78cb5f1d90c5e18015742c5b4fdcfa22de74",
    "taille": 8106
   },
   "pays.js": {
-   "sha": "a1d6ba1c74567bf68da4bc4a1eaa1d2487d543396c57042943d990b7de8a6911",
-   "taille": 38506
+   "sha": "d295778a68eb8ef0254f8fd0cb5cdb0c7844d1c20acf1726f232f5874df95c37",
+   "taille": 39201
   },
   "perso.js": {
    "sha": "b14eb4cdd521467d4e03d696a544563a1f0281ed6699bce3034a4bf5f1800c2d",
