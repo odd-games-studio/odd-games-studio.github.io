@@ -1,36 +1,43 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<base href="./">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Avant l’hiver / Une belle mort</title>
-<meta property="og:title" content="Avant l’hiver / Une belle mort"><meta property="og:description" content="Deux jeux. Une forêt, une mer."><meta property="og:url" content="https://odd-games-studio.github.io/"><meta property="og:image" content="https://odd-games-studio.github.io/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Deux jeux. Une forêt, une mer.">
-<meta name="theme-color" content="#cdc6b3">
-<link rel="icon" href="img/icone.png">
-<link rel="stylesheet" href="commun.css"><link rel="stylesheet" href="foret.css"><link rel="stylesheet" href="accueil.css">
+<title>Odd Games Studio</title>
+<meta property="og:title" content="Odd Games Studio"><meta property="og:description" content="Odd Games Studio"><meta property="og:url" content="https://odd-games-studio.github.io/"><meta property="og:image" content="https://odd-games-studio.github.io/img/partage-accueil.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Odd Games Studio">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="img/icone.svg">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
-  <h1 class="lu">Avant l’hiver et Une belle mort</h1>
-  <section class="monde" id="hiver" aria-labelledby="t-hiver">
-    <div class="foret" aria-hidden="true"></div>
-    <a class="porte" href="avant-l-hiver/index.html" tabindex="-1" aria-hidden="true"></a>
-    <div class="mots">
-      <h2 id="t-hiver"><a href="avant-l-hiver/index.html"><img src="img/hiver/titre.webp" width="2191" height="324" alt="Avant l’hiver"></a></h2>
-      <p class="actions"><a class="bt plein" href="avant-l-hiver/index.html">Suivre le sentier</a></p>
-    </div>
-  </section>
-  <div class="papier" aria-hidden="true"></div>
-  <section class="monde" id="mort" aria-labelledby="t-mort">
-    <canvas aria-hidden="true"></canvas>
-    <a class="porte" href="une-belle-mort/index.html" tabindex="-1" aria-hidden="true"></a>
-    <div class="mots">
-      <h2 id="t-mort"><a href="une-belle-mort/index.html">Une belle mort</a></h2>
-      <p class="actions"><a class="bt or" href="une-belle-mort/index.html">Prendre la mer</a></p>
-    </div>
-  </section>
+<body data-studio="Odd Games Studio">
+<main class="accueil">
+  <h1 class="studio">Odd Games Studio</h1>
+  <nav class="fentes" aria-label="Les jeux">
+    <a class="fente" href="avant-l-hiver/" aria-label="Avant l’hiver" data-jeu="avant-l-hiver" style="--fond:#dfe2e0;--encre:#22292c"><span class="trou"><img src="img/avant-l-hiver.webp" width="3840" height="2160" alt="" draggable="false"></span><span class="nom" aria-hidden="true"><span class="dessin" style="--t:url(img/titre-avant-l-hiver.webp);--r:7.118"></span></span></a>
+    <a class="fente" href="une-belle-mort/" aria-label="Une belle mort" data-jeu="une-belle-mort" style="--fond:#7d2a23;--encre:#f6e6cf"><span class="trou"><img src="img/une-belle-mort.webp" width="3840" height="2160" alt="" draggable="false"></span><span class="nom" aria-hidden="true"><span style="font-family:Grenze">Une belle mort</span></span></a>
+    <i class="fente fermee" aria-hidden="true"></i>
+    <i class="fente fermee" aria-hidden="true"></i>
+    <i class="fente fermee" aria-hidden="true"></i>
+  </nav>
 </main>
-<script type="module" src="accueil.js"></script>
+  <section class="monde" id="avant-l-hiver" aria-label="Avant l’hiver" style="--fond:#dfe2e0;--encre:#22292c" inert>
+    <img src="img/avant-l-hiver.webp" width="3840" height="2160" alt="" draggable="false">
+    <div class="mots">
+      <h2 class="titre" aria-label="Avant l’hiver"><span class="dessin" style="--t:url(img/titre-avant-l-hiver.webp);--r:7.118"></span></h2>
+      <div class="actes"><a class="jouer" href="jouer/avant-l-hiver/">Jouer</a><details><summary>Télécharger</summary><p><a href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/avant-l-hiver-mac-puce-apple.zip" data-sys="mac">Mac</a><a href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/avant-l-hiver-mac-intel.zip" data-sys="mac">Mac Intel</a><a href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/avant-l-hiver-windows.zip" data-sys="win">Windows</a></p><p class="aide" aria-live="polite"></p></details></div>
+    </div>
+    <a class="retour" href="./" aria-label="Revenir aux jeux">×</a>
+  </section>
+  <section class="monde" id="une-belle-mort" aria-label="Une belle mort" style="--fond:#7d2a23;--encre:#f6e6cf" inert>
+    <img src="img/une-belle-mort.webp" width="3840" height="2160" alt="" draggable="false">
+    <div class="mots">
+      <h2 class="titre" aria-label="Une belle mort"><span style="font-family:Grenze">Une belle mort</span></h2>
+      <div class="actes"><a class="jouer" href="jouer/une-belle-mort/">Jouer</a><details><summary>Télécharger</summary><p><a href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/une-belle-mort-mac-puce-apple.zip" data-sys="mac">Mac</a><a href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/une-belle-mort-mac-intel.zip" data-sys="mac">Mac Intel</a><a href="https://github.com/odd-games-studio/odd-games-studio.github.io/releases/latest/download/une-belle-mort-windows.zip" data-sys="win">Windows</a></p><p class="aide" aria-live="polite"></p></details></div>
+    </div>
+    <a class="retour" href="./" aria-label="Revenir aux jeux">×</a>
+  </section>
+<script src="fentes.js"></script>
 </body>
 </html>
