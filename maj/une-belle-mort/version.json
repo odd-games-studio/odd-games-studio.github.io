@@ -1,5 +1,5 @@
 {
- "version": "0.13.0",
+ "version": "0.14.0",
  "coquille": "0.13.0",
  "fichiers": {
   "aide.js": {
@@ -39,8 +39,8 @@
    "taille": 81149
   },
   "game.js": {
-   "sha": "02ff77a1d87183ac32280b67ccbba1f4af69772af856752bc20c410b5f5dfef9",
-   "taille": 126784
+   "sha": "cd5970e8cd49f999f06fa009c41e15f8f20994d64c0b9eddfac6d6c89445c8ee",
+   "taille": 128602
   },
   "index.html": {
    "sha": "d70aaaa2dc94c232e4f9e8538ac9de171eb01e868dae00920fc99ed2c5ba179e",
@@ -175,8 +175,8 @@
    "taille": 5209
   },
   "main.js": {
-   "sha": "072b21541566baf6da0acfcb85464a6e10f55716f7966731ebe72e7f8570b912",
-   "taille": 130627
+   "sha": "1d1ec6a89837476dfddbab62b0ff9664232500de2cca388218f58941cac9730c",
+   "taille": 132588
   },
   "musiques.js": {
    "sha": "3ca98f7fe460cb8862e3436cad04b48e656287b8a3d0527c4ae5956700a46e23",
@@ -187,16 +187,16 @@
    "taille": 53151
   },
   "places.js": {
-   "sha": "62bd147cb19f1f3496f834d5d88b0f23a2eea0b06d2ad1173efddb2201518995",
-   "taille": 52547
+   "sha": "6d8a466e695e4d023a11a36c751489c14f618ffc5b5ca9c85de354fde1948327",
+   "taille": 56364
   },
   "poly.js": {
    "sha": "6fd5f511af58df900eb1ddb2070be55dee0c17fd2668af9ee0e976242d19f537",
    "taille": 13874
   },
   "portraits.js": {
-   "sha": "b9243ff410baef9afd98de23373161c758214a3e39e01deccef0b32d090569b1",
-   "taille": 5737
+   "sha": "41b5ed1c76a7fd46901371da9b056341a6a38b1b98c33fb32b01d4fe25e68a9a",
+   "taille": 6063
   },
   "routes.js": {
    "sha": "a90cfb9fdbf6b7017a5cdf26ec6dced3cf885907c2c0fb9eee7905035112f87c",

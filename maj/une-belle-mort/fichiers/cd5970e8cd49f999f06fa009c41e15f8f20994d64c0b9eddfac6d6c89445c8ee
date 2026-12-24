@@ -434,6 +434,16 @@ Object.assign(EVENTS, {
     c: { t: 'Confisquer la vache', d: '+2 or', run: (s, ev) => gain(s, ev, 'gold', 2) } },
 });
 
+// ---------- Le lien avec l'autre jeu : une couverture à rayures, puis un chien qui part vers le sud. On ne l'explique jamais. ----------
+Object.assign(EVENTS, {
+  tisse: { x: 1, title: 'La vieille tisse encore', txt: 'Une longue couverture à rayures. Quand on lui demande pour qui, elle répond : « Pour la route. » Personne ne part, cet hiver.',
+    a: { t: 'La laisser finir', d: '+3 Famille au chef', run: (s, ev) => { mark(s, ev, 'kin', 3); note(s, 'tisse', { don: 1 }); } },
+    b: { t: 'Vendre la couverture', d: '+3 or', run: (s, ev) => { gain(s, ev, 'gold', 3); note(s, 'tisse', { don: 0 }); } } },
+  p_chien: { past: s => hit(s, 'tisse'), title: 'Un chien devant la porte', txt: s => EVENTS.p_chien.past(s).don ? 'Il n’est à personne. Il ne demande rien. La vieille coupe un bout de sa couverture, et le lui noue autour du cou.' : 'Il n’est à personne. Il ne demande rien. Il porte au cou un bout de couverture à rayures : celle que tu as vendue.',
+    a: { t: 'Partager le repas', d: 'Il veille toute la nuit. −1 nourriture, +2 Famille au chef, prochain ennemi : −3 Force', ok: s => s.res.food >= 1, why: 'Pas assez de nourriture', run: (s, ev) => { gain(s, ev, 'food', -1); mark(s, ev, 'kin', 2); s.weaken += 3; note(s, 'chien'); ev.push({ t: 'chien' }); } },
+    b: { t: 'Fermer la porte', d: 'Il attend le matin dans la neige. Prochain ennemi : −1 Force', run: (s, ev) => { s.weaken += 1; note(s, 'chien'); ev.push({ t: 'chien' }); } } },
+});
+
 const NAMES = {
   m: ['Ragnar', 'Bjorn', 'Leif', 'Ivar', 'Sven', 'Harald', 'Erik', 'Ulf', 'Halfdan', 'Knut', 'Orm', 'Torsten', 'Gunnar', 'Rollo', 'Floki', 'Hakon', 'Sigurd', 'Egil', 'Arne', 'Kari'],
   f: ['Lagertha', 'Astrid', 'Freydis', 'Sigrid', 'Helga', 'Ingrid', 'Gudrun', 'Thyra', 'Ylva', 'Runa', 'Solveig', 'Brynja', 'Hilda', 'Aslaug', 'Torvi', 'Signe', 'Dagny', 'Eir', 'Liv', 'Alva'],
@@ -1062,8 +1072,9 @@ function spring(s, ev) {
   const talk = secrets(s).find(o => o.l.born < s.year && o.who.id !== s.chief && rnd(s) < .25);
   if (talk) { s.leak = talk.l.id; s.event = 'temoin'; s.phase = 'event'; return; }
   const nb = !s.enemy && nbEvent(s); if (nb) { s.event = nb; s.phase = 'event'; return; }
+  if (!s.enemy && s.year > 3 && s.year < 14) { const told = s.told ??= [], k = !told.includes('tisse') ? s.year % 3 === 1 && rnd(s) < .8 && 'tisse' : !told.includes('p_chien') && hit(s, 'tisse') && rnd(s) < .7 && 'p_chien'; if (k) { s.event = k; told.push(k); s.phase = 'event'; return; } } // la couverture, puis le chien
   if (!s.enemy && (s.year % 3 === 1 || rnd(s) < .45)) {
-    const old = Object.keys(EVENTS).filter(k => EVENTS[k].past && !(s.told ??= []).includes(k) && EVENTS[k].past(s)); if (old.length && rnd(s) < .6) { s.event = pick(s, old); s.told.push(s.event); s.phase = 'event'; return; } // le passé d'abord
+    const old = Object.keys(EVENTS).filter(k => EVENTS[k].past && k !== 'p_chien' && !(s.told ??= []).includes(k) && EVENTS[k].past(s)); if (old.length && rnd(s) < .6) { s.event = pick(s, old); s.told.push(s.event); s.phase = 'event'; return; } // le passé d'abord
     const pool = Object.keys(EVENTS).filter(k => !EVENTS[k].x && !EVENTS[k].past && !s.seen.includes(k) && (!EVENTS[k].need || EVENTS[k].need(s)));
     if (pool.length) { s.event = pick(s, pool); s.seen.push(s.event); if (s.seen.length > 14) s.seen.shift(); s.phase = 'event'; return; }
   }

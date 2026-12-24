@@ -1,5 +1,5 @@
 {
- "version": "0.2.0",
+ "version": "0.3.0",
  "coquille": "0.2.0",
  "fichiers": {
   "anime.js": {
@@ -47,8 +47,8 @@
    "taille": 1530
   },
   "ecrans.js": {
-   "sha": "8691cdb0667e8d8fd86b4e3223ec3d7e7648b12b76190fa82067b956019ecfbb",
-   "taille": 7054
+   "sha": "347892d038ec94103102fa7cc2ac6929a03f275afa28db62b65d4fc908d560f9",
+   "taille": 7311
   },
   "encre.js": {
    "sha": "349c60c03a42524390784aa8d847744bb1925661e738e99aab9cbaba15ec811d",
@@ -59,8 +59,8 @@
    "taille": 3945
   },
   "histoire.js": {
-   "sha": "ba29672b577d26f82e090ebda519c400329839baef00cdaf25613acf3bbb574e",
-   "taille": 26911
+   "sha": "12316d506c3c331624f5eb09ef37567a5851cbffc87052bdc86dd2b4781d7f9e",
+   "taille": 27031
   },
   "hud.js": {
    "sha": "7dfe8a76843dcb044c60925389068806250b97f847a06d2a4559cbfd85115fe8",
@@ -71,8 +71,8 @@
    "taille": 21450
   },
   "jeu.js": {
-   "sha": "1f42709e5735ae4c0ff5e6bb8e47c46f8b15b24f87a93513256c9f0340554e95",
-   "taille": 82318
+   "sha": "c1f9a62f14c01eff84622040e51c762c740c336dce3925ef34e5785225e694a5",
+   "taille": 83907
   },
   "lib/addons/postprocessing/Pass.js": {
    "sha": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
@@ -87,8 +87,12 @@
    "taille": 691648
   },
   "lieux.js": {
-   "sha": "5f48bf296808f1ebf9e035b745192834cf87b21446af5e48b93d79564202b21e",
-   "taille": 8368
+   "sha": "0f3f818ae5650123abc67b37aacc7a34566ab666f636b23eaa0cd471c70d3223",
+   "taille": 9789
+  },
+  "marcheurs.js": {
+   "sha": "8714b0d8472c3826c8904efcf93457b31b444cbd6d6812589d9cb6452ab5d4cd",
+   "taille": 16194
   },
   "monde.js": {
    "sha": "d0ee609400b4ea53dcce65073685d236070f546bb1e86d40287b50c892f79b04",
@@ -107,8 +111,8 @@
    "taille": 8106
   },
   "pays.js": {
-   "sha": "fc13870f9e5ea61ae1fb9a22d6e3547d56452a44332449c09e76268df647b472",
-   "taille": 34680
+   "sha": "e00316714f48ff638ce9ddfc5e6c00e97f331699b135482b4d57d2f5e4eabcc4",
+   "taille": 36220
   },
   "perso.js": {
    "sha": "b14eb4cdd521467d4e03d696a544563a1f0281ed6699bce3034a4bf5f1800c2d",
@@ -123,12 +127,12 @@
    "taille": 4758
   },
   "vie.js": {
-   "sha": "546fa486d4af6e6837e256fd73dad032852ad825e793cd356ce9a6014f029938",
-   "taille": 29359
+   "sha": "9b57fd2d004b3461144a0899891eaf50f26fc489e3714ec855a67e1d251402c0",
+   "taille": 33821
   },
   "voyage.js": {
-   "sha": "b12f6c1f18eeeff0b320bd1a6948b93778a395d2af1b6dd6a964b06e20ccd5e8",
-   "taille": 7393
+   "sha": "1ee5727a96cb662c45376cef958d4e2ac3e6df0c002dee7469a55b6e5a8cb50d",
+   "taille": 9241
   }
  }
 }
