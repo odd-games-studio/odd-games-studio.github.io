@@ -1,5 +1,5 @@
 {
- "version": "0.5.0",
+ "version": "0.6.0",
  "coquille": "0.2.0",
  "fichiers": {
   "anime.js": {
@@ -11,7 +11,7 @@
    "taille": 11797
   },
   "avis.js": {
-   "sha": "aab8b88ac6e090ffe4c4291c68548fbbf36d8aa1c3c3e4c7fd9acbdeade1126f",
+   "sha": "618a6aca01dcdde97eb25a5edd0f7cf1276066e38e9b8657f0bbd7b7174136e2",
    "taille": 6719
   },
   "bandana.js": {
@@ -55,8 +55,8 @@
    "taille": 8166
   },
   "encre.js": {
-   "sha": "4f2dc4cf9809f208e631407685d0ca65c3c7e48ee45dc892fb496c139dddf9b3",
-   "taille": 19831
+   "sha": "a8931dda12f0b572f684f2ff9f7df293a4e9719edf4bd0e15b51d7d233fa60fe",
+   "taille": 22683
   },
   "foulard.js": {
    "sha": "1938f1f9ea36a1f1d24cf6f54f7a8dd3c3f24b1c9b9d441f8f24b021fe0da83d",
@@ -75,16 +75,16 @@
    "taille": 41489
   },
   "hud.js": {
-   "sha": "ff9047a8f3ec9fdbda27b2673c33199ed2e74a7a27672b96790398113c8d2f77",
-   "taille": 17042
+   "sha": "0f6755b27fb0771cb650ef4dd67a57458965bfd658e738263b79afa901d94e0c",
+   "taille": 17172
   },
   "index.html": {
-   "sha": "8e5b27fc50cb93a7c9c34e9693fab49c6ff5a6572228aa973d8228b1cd5d7fbf",
-   "taille": 29058
+   "sha": "4a01bf517693e6e2127ad1151b63ee4f3b9cb6c4a9957e87ec279d23ee9673be",
+   "taille": 29131
   },
   "jeu.js": {
-   "sha": "27c7aa55264f901f336f6017b6513744df75dab307f6356ae9c84a6b1c2d3bff",
-   "taille": 100070
+   "sha": "1f3bdf422b6ea3a1a14874dd827affe43b8c9ea1874ff250068963c416231734",
+   "taille": 102943
   },
   "lac.js": {
    "sha": "86ffe95153b7c1acaa8852220f3d3ca94518b07f0cb0e021abafda43ea0ea286",
@@ -115,8 +115,8 @@
    "taille": 5725
   },
   "monde.js": {
-   "sha": "d0ee609400b4ea53dcce65073685d236070f546bb1e86d40287b50c892f79b04",
-   "taille": 19949
+   "sha": "e60799132dcd0ffd7778a083c71732d7377fe5089344801629cc4c84409b2845",
+   "taille": 20119
   },
   "nav.js": {
    "sha": "dd7cde39fdeae7883c3416c7e56c7c79f37d204c1b023ffe852abb5215e00237",
@@ -135,8 +135,8 @@
    "taille": 8699
   },
   "pays.js": {
-   "sha": "57e2728352c6a8ea10cd7c9f4a48d34530ca0b340a77e87c2e616e7504533f93",
-   "taille": 49254
+   "sha": "fb2ede10fd9c0c16b96a3d15656eb14917c23cf90bb686126d3b9c2996639352",
+   "taille": 49406
   },
   "perso.js": {
    "sha": "5836b4d67f00f5b1d7732d7ff40914135cdfa76fe5009c1b4a2eab2d602c827f",
@@ -145,6 +145,10 @@
   "planches.js": {
    "sha": "2c4f75a42fbbe2ff1312e2fe13c8400cb20c7c700d745e6aef9c0ec2d68c5294",
    "taille": 7688
+  },
+  "songe.js": {
+   "sha": "0bd0bf89a19465d8592c93aa465b9d20cc9587a65ba069d14469da0010be1287",
+   "taille": 7328
   },
   "sons.js": {
    "sha": "7c47866c1f8977bdcc1a60fb8e10a2a4202e65b68db85e5448d605b5ca5c6213",
@@ -155,8 +159,8 @@
    "taille": 4758
   },
   "vie.js": {
-   "sha": "a1ae2e0c3354543ed2722e99d1e17f4838981a2c4f464063edd540a678ea94f3",
-   "taille": 36782
+   "sha": "40f3e7fc897b9db16429ab18460c42837e95b6c3f7866dd55af36741526fb7da",
+   "taille": 36826
   },
   "vignettes.js": {
    "sha": "38dd36bc68af4d77bbd3cfb7cf5e2e4cb194c2b0d82a49088348ae86c11ae70b",
