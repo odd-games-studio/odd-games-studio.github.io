@@ -43,6 +43,12 @@ details p{display:flex;gap:1.4em;margin-top:.75em}.aide{font-size:.82em;white-sp
 .pages{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;perspective:320vw}.pages .volet{left:0;right:auto;top:0;transition:none}.livre.parti .volets{visibility:hidden}
 .monde.livre .titre .dessin{clip-path:inset(-10% 100% -10% -5%)}.monde.livre.ouvert:not(.arrive) .titre .dessin{clip-path:inset(-10% -5% -10% -5%);transition:clip-path 1.7s cubic-bezier(.4,.1,.5,1) .15s}
 
+/* le phare : la nuit tombe sur la page, et seule la lampe éclaire les autres fentes (vie-phare.js) */
+.nuit-page{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.studio,.nom{transition:color .7s,opacity .35s}.accueil.nuit .studio,.accueil.nuit .nom{color:#dfe5e6;transition:color .3s .6s,opacity .35s .35s}.fermee{transition:flex-basis .5s var(--glisse),opacity .5s,background .7s}.accueil.nuit .fermee{background:#dfe5e6}
+.trou,.volets,.signet{filter:brightness(1);transition:filter .7s,transform .5s var(--glisse)}.accueil.nuit .fente:not([data-jeu=le-phare],.vue-lampe) :is(.trou,.volets,.signet){filter:brightness(.26) saturate(.7);transition:filter .45s .42s,transform .5s var(--glisse)}.accueil.nuit .vue-lampe:not([data-jeu=le-phare]) :is(.trou,.volets,.signet){filter:brightness(1.04) sepia(.14);transition:filter .25s,transform .5s var(--glisse)}
+#le-phare .mots,#le-phare .retour{filter:drop-shadow(0 0 14px rgb(5 12 28/.75)) drop-shadow(0 1px 3px rgb(5 12 28/.6))}
+
 /* la fiche : elle s'ouvre comme une fente */
 .actes .plus{display:block;width:max-content;height:max-content;position:relative}.actes .plus::before{content:"";position:absolute;inset:-9px -12px}
 .fiche{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;background:var(--fond);display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(28px,4.4cqw,84px);align-content:safe center;align-items:center;padding:max(6cqh,40px) max(6cqw,76px) max(5cqh,32px) max(5cqw,20px);clip-path:inset(0 23.5% 0 76.5%);visibility:hidden;transition:clip-path .6s cubic-bezier(.75,0,.2,1),visibility 0s .6s}
