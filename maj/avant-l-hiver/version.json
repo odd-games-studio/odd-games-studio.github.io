@@ -1,17 +1,17 @@
 {
- "version": "0.6.0",
+ "version": "0.6.1",
  "coquille": "0.2.0",
  "fichiers": {
   "anime.js": {
-   "sha": "02f3d016e3fbac9f0f65275de8c936a23b0acf2264d76d2a43ac30cc85cd516b",
-   "taille": 17381
+   "sha": "230c02c521ff0691af76206617e01595151b039342f9b39664d352f2df0567c6",
+   "taille": 17483
   },
   "arbre.js": {
    "sha": "19b1edef096f934ba53578de784249c9adbb17ee03c45d004e06e2a4e1aa31da",
    "taille": 11797
   },
   "avis.js": {
-   "sha": "618a6aca01dcdde97eb25a5edd0f7cf1276066e38e9b8657f0bbd7b7174136e2",
+   "sha": "c38b4356e80ea5e896b26aa5386768702c237e6ca38b61653f32e25e36a6351c",
    "taille": 6719
   },
   "bandana.js": {
@@ -23,44 +23,68 @@
    "taille": 10853
   },
   "brodure.js": {
-   "sha": "31830a7792838d2fd22ea719ac34298332646d7d9cd70003ff52f1b7b25a6cc1",
-   "taille": 14263
+   "sha": "f83b0d73fee4c4453c336b781d975bdadca8ff9a53f67a10cdb9edcb0d8496df",
+   "taille": 14969
   },
   "but.js": {
-   "sha": "4b9fe4b59480cf4a8e9cb362d6aa722e2d1faa25184ae4fcee67b5f67fb9f17d",
-   "taille": 5014
+   "sha": "894a2eb9853ea632586d645adb5b1ef03d452566ae74a98c194b42325c27ab44",
+   "taille": 5471
   },
   "carte.js": {
    "sha": "964d19c5461c9a17ffdc26712144e2ae57fbd2c68176a96dc463f3befec64b2a",
    "taille": 27217
   },
   "choses.js": {
-   "sha": "6d2f099ac7f8cce453a6e2db4e149372b2104eb10c79acb60438b39c799b578b",
-   "taille": 12099
+   "sha": "2b13bd9a74e0e6a14f6142cb9a335009bad8b66783acb510987d66bd5a382317",
+   "taille": 13668
   },
   "corps.js": {
    "sha": "1dbbb3b4b1a740fad2afdbd56a6dd26763764a344ffce0d69179aa976a3fa092",
    "taille": 8812
   },
   "couverture.js": {
-   "sha": "426abdfaeeb7775477e4157b139b4b5c7860e65f2c466f7b37e0be00b5817cf3",
-   "taille": 19287
+   "sha": "830502401a797df764e822a70fcc418a9ee9a3d594f3eb09c9ac537c5446ad17",
+   "taille": 19431
+  },
+  "decor-chablis.js": {
+   "sha": "e775aa734cedec65be664258c3a099df1fc7ff28b43679c00c9d84e92aa3f278",
+   "taille": 71035
+  },
+  "decor-eboulis.js": {
+   "sha": "c02ffa761776ccd877bedd9b7955b8fd66f6529b0b19478a4f0915eb92264fbf",
+   "taille": 55775
+  },
+  "decor-glace.js": {
+   "sha": "eada99f27d835f6712d43f933abb06d585eccaed888990cc1a51c8c7fb54f13b",
+   "taille": 51615
+  },
+  "decor-gorge.js": {
+   "sha": "013978918c6a49648ca01049ff305cd426a01694ed4913b58c20d597128064fe",
+   "taille": 74423
+  },
+  "decor-grand.js": {
+   "sha": "5ac6f5e8aae03d57c61e0fdce7b6ee69a831ceaa7d7a2751444bb97caff5efa9",
+   "taille": 52907
+  },
+  "decor-riviere.js": {
+   "sha": "4dbcbd03a640f02478e0fad9816bbede271713055c6f9b9146b9f9f7df276cff",
+   "taille": 76023
   },
   "dessin.js": {
    "sha": "1a4cccaca4c5905ca67918f53b5614273faafa9c86207b3c81d175b628077daa",
    "taille": 1530
   },
   "ecrans.js": {
-   "sha": "4029bb692bc87c74555726e0bb0a3d9ba43e4e94ba7ff034eb9b0d80dabb78a1",
-   "taille": 8166
+   "sha": "f0ed68dd174b2696227c0dd4c0ef30637cf45d31b45f9f9f00d68253c3dbb5e6",
+   "taille": 8829
   },
   "encre.js": {
-   "sha": "a8931dda12f0b572f684f2ff9f7df293a4e9719edf4bd0e15b51d7d233fa60fe",
-   "taille": 22683
+   "sha": "e1262d3695dffb2f0f4b641d36f790ccb8d445ac43c7b8a47acb61de56cb1998",
+   "taille": 23624
   },
   "foulard.js": {
-   "sha": "1938f1f9ea36a1f1d24cf6f54f7a8dd3c3f24b1c9b9d441f8f24b021fe0da83d",
-   "taille": 3945
+   "sha": "d4267cb4a07978d63cdbb4ad0e81ae9f0b2e61bbe54f51246a6c2f862b2aafc2",
+   "taille": 4731
   },
   "glisse.js": {
    "sha": "565653234df41c2567da557a52eeb43c5ea8504c491c4c573aa22c0d3b630e36",
@@ -71,20 +95,20 @@
    "taille": 27418
   },
   "histoire.js": {
-   "sha": "f530593179de454ee3b744ca2e6d5ede7c1857cd27246c6e9db2f5b94c0cc30c",
-   "taille": 41489
+   "sha": "fcbd98d94c90cea74095872e64e8dd7d66103a50ceb86517ab82ee5ea73751be",
+   "taille": 44414
   },
   "hud.js": {
    "sha": "0f6755b27fb0771cb650ef4dd67a57458965bfd658e738263b79afa901d94e0c",
    "taille": 17172
   },
   "index.html": {
-   "sha": "4a01bf517693e6e2127ad1151b63ee4f3b9cb6c4a9957e87ec279d23ee9673be",
-   "taille": 29131
+   "sha": "8b32f8e2a20bf39946a969e18d553cc1d997a6e5b1f7bdc1564ee72582810a52",
+   "taille": 30863
   },
   "jeu.js": {
-   "sha": "1f3bdf422b6ea3a1a14874dd827affe43b8c9ea1874ff250068963c416231734",
-   "taille": 102943
+   "sha": "88ab6236db5e7ea0035ca23c57798c94b118335ddd3fab1e00cff2aebd9f7a07",
+   "taille": 118285
   },
   "lac.js": {
    "sha": "86ffe95153b7c1acaa8852220f3d3ca94518b07f0cb0e021abafda43ea0ea286",
@@ -103,72 +127,88 @@
    "taille": 691648
   },
   "lieux.js": {
-   "sha": "abac86945f4376bc2ccb8feff1daef84d78a5e2fb45ae55e0856a389cd6f0097",
-   "taille": 18922
+   "sha": "4a7b7be21765eb967bc688daa9b387a4b3119b3f3022ef4e575366e1b33b337b",
+   "taille": 19978
+  },
+  "logis.js": {
+   "sha": "b754133fd95580f10ce5a86b0f90b9e3ddbaae645eed31fe9e7d487ad7aca1f7",
+   "taille": 7594
   },
   "marcheurs.js": {
-   "sha": "98cc8a00ed9be2c1a4c6a97b9ada6235392157e12b980b8e002d886a2dd6e7e5",
-   "taille": 16422
+   "sha": "7ce244eb06ccde57374d554c0e0f792821ad10e6fb4c63a733805ae13083f605",
+   "taille": 16500
   },
   "miniature.js": {
    "sha": "ffbd863975b11e6eb3510e690accd1d290e99b792aab78b3fbaf6f55f86a2365",
    "taille": 5725
   },
   "monde.js": {
-   "sha": "e60799132dcd0ffd7778a083c71732d7377fe5089344801629cc4c84409b2845",
-   "taille": 20119
+   "sha": "887e8d141f4519fa1eaf490becbe1da974b18462b5a2072521d249ff21c18522",
+   "taille": 20466
   },
   "nav.js": {
    "sha": "dd7cde39fdeae7883c3416c7e56c7c79f37d204c1b023ffe852abb5215e00237",
    "taille": 4218
   },
   "outils.js": {
-   "sha": "a3d25e30b5e8eba7d475203c674ce334f8498d4f6219854734d1e5875d33a69a",
-   "taille": 9485
+   "sha": "a29e5a80ae9d6917f9561b5af9a981c5895e541c399a4f91578c40fdfdebeaab",
+   "taille": 12861
   },
   "passages.js": {
-   "sha": "b805e6a99ead387f58288da896922027552574780864998c42c47500bdc10945",
-   "taille": 11381
+   "sha": "2bba48c952403585faa1ef703439005973c1a2cd028448f38aba72825c373b7e",
+   "taille": 11598
   },
   "pause.js": {
    "sha": "36fea65f8308d93d71aa1196a518244bb583adc77e233daa94237344af52d12a",
    "taille": 8699
   },
   "pays.js": {
-   "sha": "fb2ede10fd9c0c16b96a3d15656eb14917c23cf90bb686126d3b9c2996639352",
-   "taille": 49406
+   "sha": "29389750996eba800c6e47dde549557052f8fd69ec58b44fae1f9794feb0e63d",
+   "taille": 52244
   },
   "perso.js": {
-   "sha": "5836b4d67f00f5b1d7732d7ff40914135cdfa76fe5009c1b4a2eab2d602c827f",
-   "taille": 31934
+   "sha": "86aa48d16e34d02cd1769e3a7d64290aa15dcbd7bf0144762ecbdf45c5f6da44",
+   "taille": 43934
   },
   "planches.js": {
-   "sha": "2c4f75a42fbbe2ff1312e2fe13c8400cb20c7c700d745e6aef9c0ec2d68c5294",
-   "taille": 7688
+   "sha": "b2d7c7f6275e3ba018990b74cfd009c489b9a60b2e50e3d573dd649ec11002c0",
+   "taille": 9775
+  },
+  "retour.js": {
+   "sha": "7aa5277ca1683f8c07bdd9606536f35cdced6016d02dfb631041971e707e7d41",
+   "taille": 18825
+  },
+  "rodeur.js": {
+   "sha": "5c7ee0403ccbd071dd163bf45c5270ca1f3fe28178efb934d3774ffa892d5add",
+   "taille": 3888
   },
   "songe.js": {
    "sha": "0bd0bf89a19465d8592c93aa465b9d20cc9587a65ba069d14469da0010be1287",
    "taille": 7328
   },
   "sons.js": {
-   "sha": "7c47866c1f8977bdcc1a60fb8e10a2a4202e65b68db85e5448d605b5ca5c6213",
-   "taille": 10430
+   "sha": "0003a0ba44b53ad0544d844522168bb72641ba91be2e43a7982c0e67b25bb983",
+   "taille": 11399
   },
   "tissu.js": {
    "sha": "38e67b75482c58bc53f4553d88ebb864ad057152d3f212ec10ff286add40eec9",
    "taille": 4758
   },
   "vie.js": {
-   "sha": "40f3e7fc897b9db16429ab18460c42837e95b6c3f7866dd55af36741526fb7da",
-   "taille": 36826
+   "sha": "48f9ebd77ac9ffe08f5be06cf1d9eba503521dae9ccda79bcf9144ae4c901faf",
+   "taille": 36839
   },
   "vignettes.js": {
    "sha": "38dd36bc68af4d77bbd3cfb7cf5e2e4cb194c2b0d82a49088348ae86c11ae70b",
    "taille": 710108
   },
+  "vignettes2.js": {
+   "sha": "2f02d3258fbe10773145d614601134b36270b08fcdcdb2b7841afaf790b8a81d",
+   "taille": 457171
+  },
   "voyage.js": {
-   "sha": "3cfa54da1a6fb7282ba85713d0efadead1f17d3190eb4e6251b637f806a109bd",
-   "taille": 12410
+   "sha": "c5fcb5e70fe216ea4e3a93212d03efa21d3337d5972811a0d004dd5d8e965b39",
+   "taille": 12400
   }
  }
 }

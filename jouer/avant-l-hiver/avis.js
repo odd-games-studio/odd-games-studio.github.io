@@ -1,6 +1,6 @@
 // Les avis des testeurs, au moment où ils les ont : le jeu se fige, on écrit, et le jeu note tout seul où on en était.
 // ADRESSE vide : rien ne part sur internet, tout reste sur l'ordinateur du joueur, qui peut copier ses avis. Voir dev/avis.sql pour les recevoir en ligne.
-export const VERSION = '0.6.0', OUVERT = true; const ADRESSE = { url: '', cle: '' };
+export const VERSION = '0.6.1', OUVERT = true; const ADRESSE = { url: '', cle: '' };
 const CLE = 'avant-l-hiver-avis', $ = q => document.querySelector(q), E = (t, c, x) => { const q = document.createElement(t); if (c) q.className = c; if (x !== undefined) q.textContent = x; return q; };
 const lis = () => { try { return JSON.parse(localStorage.getItem(CLE)) || []; } catch { return []; } }, garde = L => { for (let n = 0; n < 3; n++) try { localStorage.setItem(CLE, JSON.stringify(L)); return true; } catch { L = L.map((q, i) => i < L.length - 1 || n ? { ...q, image: '' } : q); } return false; };
 // un numéro tiré au hasard : il relie les avis d'une même personne, sans dire qui elle est

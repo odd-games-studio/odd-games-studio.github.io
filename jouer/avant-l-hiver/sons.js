@@ -22,8 +22,11 @@ export const pas = (chien, bois) => coup(bois ? 240 : chien ? 1500 : 720, bois ?
 // la toux : deux souffles rauques, courts ; force de 0 à 1
 export const tousse = (f = 0) => { coup(420 + 60 * Math.random(), .13, .20 + .16 * f); coup(250, .17, .14 + .14 * f, 'lowpass', .045); };
 // trois coups à une porte ; de l'eau qu'on soulève ; un bout de bois qui file
-export const toque = (d = 0) => { coup(210, .10, .55, 'lowpass', d); coup(900, .03, .16, 'bandpass', d); };
+// (assez haut pour s'entendre sur les petits haut-parleurs d'un portable)
+export const toque = (d = 0) => { voix({ dans: d, onde: 'triangle', vol: .36, hauteur: [[0, 390], [.05, 300], [.16, 270]], force: [[.004, 1], [.04, .42], [.17, 0]] }); voix({ dans: d, onde: 'sine', vol: .18, hauteur: [[0, 760], [.09, 690]], force: [[.003, 1], [.03, .3], [.09, 0]] }); coup(520, .09, 1.5, 'bandpass', d); coup(1900, .022, .9, 'bandpass', d); }, creuse = () => { for (const d of [0, .11, .24]) { coup(1500 + 700 * Math.random(), .10, .80, 'bandpass', d); coup(620, .07, .55, 'bandpass', d); } };
 export const eclabousse = (f = 1) => { coup(1500, .24, .26 * f, 'bandpass', 0, .5); coup(3200, .34, .13 * f, 'highpass', .05); }, lance = () => coup(700, .22, .14, 'bandpass', 0, .8);
+// des pierres qui roulent ; puis un choc sourd, un seul
+export const eboule = (f = 1) => { for (let i = 0; i < 4 + 5 * f; i++) coup(380 + 500 * Math.random(), .06, (.60 + .75 * Math.random()) * (.5 + f * .5), 'bandpass', i * .075 + .04 * Math.random()); }, tombe = () => { voix({ onde: 'sine', vol: .85, hauteur: [[0, 170], [.12, 88], [.5, 55]], force: [[.006, 1], [.12, .6], [.5, 0]] }); coup(330, .28, 1.5, 'lowpass'); coup(560, .11, 1.0, 'bandpass', .01); }, gemit = () => VOIX.gemit();
 export const dechire = () => { for (let i = 0; i < 5; i++) coup(2100 + 300 * i, .09, .42, 'bandpass', i * .038); };
 export const prend = () => { coup(900, .12, .3); coup(500, .15, .25, 'bandpass', .07); };
 export function sifflet() { if (!A) return; const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.frequency.setValueAtTime(1500, t); o.frequency.linearRampToValueAtTime(2150, t + .16); o.frequency.setValueAtTime(1750, t + .24); o.frequency.linearRampToValueAtTime(2500, t + .52); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .04); g.gain.setValueAtTime(.07, t + .15); g.gain.linearRampToValueAtTime(0, t + .2); g.gain.linearRampToValueAtTime(.08, t + .28); g.gain.linearRampToValueAtTime(0, t + .58); o.connect(g).connect(maitre); o.start(t); o.stop(t + .6); }
