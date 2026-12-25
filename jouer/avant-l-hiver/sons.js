@@ -21,6 +21,9 @@ function voix({ onde = 'sawtooth', hauteur, force, bouche = [], vol = .3, dans =
 export const pas = (chien, bois) => coup(bois ? 240 : chien ? 1500 : 720, bois ? .11 : chien ? .05 : .10, chien ? .10 : .26);
 // la toux : deux souffles rauques, courts ; force de 0 à 1
 export const tousse = (f = 0) => { coup(420 + 60 * Math.random(), .13, .20 + .16 * f); coup(250, .17, .14 + .14 * f, 'lowpass', .045); };
+// trois coups à une porte ; de l'eau qu'on soulève ; un bout de bois qui file
+export const toque = (d = 0) => { coup(210, .10, .55, 'lowpass', d); coup(900, .03, .16, 'bandpass', d); };
+export const eclabousse = (f = 1) => { coup(1500, .24, .26 * f, 'bandpass', 0, .5); coup(3200, .34, .13 * f, 'highpass', .05); }, lance = () => coup(700, .22, .14, 'bandpass', 0, .8);
 export const dechire = () => { for (let i = 0; i < 5; i++) coup(2100 + 300 * i, .09, .42, 'bandpass', i * .038); };
 export const prend = () => { coup(900, .12, .3); coup(500, .15, .25, 'bandpass', .07); };
 export function sifflet() { if (!A) return; const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.frequency.setValueAtTime(1500, t); o.frequency.linearRampToValueAtTime(2150, t + .16); o.frequency.setValueAtTime(1750, t + .24); o.frequency.linearRampToValueAtTime(2500, t + .52); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .04); g.gain.setValueAtTime(.07, t + .15); g.gain.linearRampToValueAtTime(0, t + .2); g.gain.linearRampToValueAtTime(.08, t + .28); g.gain.linearRampToValueAtTime(0, t + .58); o.connect(g).connect(maitre); o.start(t); o.stop(t + .6); }

@@ -16,7 +16,7 @@ export const MOTIFS = [
   ...branche('r', [
     { id: 'pas', n: 'Du même pas', d: 'Côte à côte, vous marchez tous les deux un peu plus vite.', t: [...patte(-.4, .3, .85), A(.5, -.42, .2, 0, T2, 12, .34), A(.5, .12, .15, 0, T2, 10, .13)] },
     { id: 'cote', n: 'Côte à côte', d: 'Tant qu\'il marche près de toi, le froid mord presque deux fois moins.', t: [A(-.32, 0, .5), A(.32, 0, .5)] },
-    { id: 'front', n: 'Front contre front', d: 'Le caresser te réchauffe pour de bon.', t: [A(-.62, .1, .60, -1.25, 1.25), A(.62, .1, .60, PI - 1.25, PI + 1.25), [[-.42, -.47], [-.62, -.88], [-.8, -.45]], [[.42, -.47], [.66, -.95], [.86, -.4]]] },
+    { id: 'front', n: 'Front contre front', d: 'Te serrer contre lui te réchauffe presque deux fois plus, aussi souvent que tu veux.', t: [A(-.62, .1, .60, -1.25, 1.25), A(.62, .1, .60, PI - 1.25, PI + 1.25), [[-.42, -.47], [-.62, -.88], [-.8, -.45]], [[.42, -.47], [.66, -.95], [.86, -.4]]] },
     { id: 'dos', n: 'Roulé contre toi', d: 'S\'il dort contre toi, tu te réveilles avec bien plus de chaleur.', t: [A(0, .06, .78, -.5, 4.6, 24), [[.06, -.72], [.42, -.62], [.5, -.2], [.1, 0]], A(.12, .1, .3, .2, 3.6, 12)] },
     { id: 'souffle', n: 'Un seul souffle', d: 'Une fois par étape, quand tu tombes de froid, il te relève. Aucun jour perdu.', t: [Array.from({ length: 41 }, (_, i) => { const a = i / 40 * T2; return [.92 * sin(a), .52 * sin(2 * a)]; }), A(-.48, 0, .13, 0, T2, 10), A(.48, 0, .13, 0, T2, 10)] },
     { id: 'pain', n: 'Le même pain', d: 'Ce que l\'un mange nourrit aussi l\'autre.', t: [A(0, .35, .85, PI, T2, 16, .85), [[-.85, .36], [0, .44], [.85, .36]], [[.06, -.5], [-.08, -.22], [.1, .02], [-.02, .42]]] },

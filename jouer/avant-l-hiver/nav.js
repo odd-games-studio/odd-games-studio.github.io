@@ -2,9 +2,9 @@
 import { bord, XB, ZB, LIM, TYPE } from './pays.js';
 const P = .4, X0 = XB - 128 * P, Z0 = LIM.s - .8, NX = 260, NZ = Math.ceil((LIM.n + 1.6 - Z0) / P);
 export class Nav { constructor(obst, chien) { const B = this.B = new Uint8Array(NX * NZ), marge = chien ? .22 : .28; this.G = new Float32Array(NX * NZ); this.D = new Int32Array(NX * NZ); this.S = new Uint16Array(NX * NZ); this.n = 0;
-    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X0 + i * P, z = Z0 + j * P; if (Math.abs(x) > LIM.x - .1 || z < LIM.s + .1 || z > LIM.n - .1 || bord(x, z) < .30 && !(chien && TYPE === 'glace')) B[j * NX + i] = 1; }
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X0 + i * P, z = Z0 + j * P; if (Math.abs(x) > LIM.x - .1 || z < LIM.s + .1 || z > LIM.n - .1 || bord(x, z) < (chien && TYPE === 'sud' ? -1.2 : TYPE === 'sud' ? .9 : .30) && !(chien && TYPE === 'glace')) B[j * NX + i] = 1; }
     this.marge = marge; this.ajoute(obst);
-    if (chien) for (let j = 0; j < NZ; j++) if (Math.abs(Z0 + j * P - ZB) < 4) B[j * NX + 128] = 0; }
+    if (chien && TYPE !== 'sud') for (let j = 0; j < NZ; j++) if (Math.abs(Z0 + j * P - ZB) < 4) B[j * NX + 128] = 0; }
   // ce qui est posé après coup se contourne aussi
   ajoute(obst) { const { B, marge } = this; for (const [x, z, r] of obst) { const R = r + marge, a = Math.ceil(R / P); const ci = Math.round((x - X0) / P), cj = Math.round((z - Z0) / P); for (let j = cj - a; j <= cj + a; j++) for (let i = ci - a; i <= ci + a; i++) if (i >= 0 && j >= 0 && i < NX && j < NZ && Math.hypot(X0 + i * P - x, Z0 + j * P - z) < R) B[j * NX + i] = 1; } }
   id(x, z) { const i = Math.max(0, Math.min(NX - 1, Math.round((x - X0) / P))), j = Math.max(0, Math.min(NZ - 1, Math.round((z - Z0) / P))); return j * NX + i; }
