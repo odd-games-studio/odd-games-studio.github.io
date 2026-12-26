@@ -1,5 +1,5 @@
 // Ce que les gens ont envie de voir, et les paris du diner. Aucune image ici, les robots jouent avec.
-import {avecToi,mesCines,mesQuais,DECORS} from './affaires.js';
+import {dol} from './argent.js';import {avecToi,mesCines,mesQuais,DECORS} from './affaires.js';
 export const F={monte:.032,sortie:.42,poids:.36,sature:-.32,envie:.42};
 const borne=(x,a,b)=>Math.max(a,Math.min(b,x));
 // ——— le goût du public : il se lasse d'un genre qu'on lui sert trop, et réclame celui qu'il n'a pas vu depuis longtemps ———
@@ -17,7 +17,7 @@ const PARI={
  genre:{ic:g=>['romance','epouvante','action','comedie'][g],n:3,t:g=>V[g],d:g=>`Sortir trois films ${G[g]} qui rapportent de l’argent.`,r:g=>`On ne se lassera plus de tes films ${G[g]}.`},
  duel:{ic:'fin',n:2,t:()=>'Passer devant les autres',d:()=>'Sortir deux films en face d’un autre studio, et faire mieux.',r:()=>'Quand tu sors en face de quelqu’un, on ira d’abord voir ton film.'},
  note:{ic:'etoile',n:1,t:()=>'Clouer le bec au critique',d:g=>`Faire un film qui a au moins ${g} sur 10.`,r:()=>'On te fait crédit de pellicule. Quatre bobines pour la grande scène, au lieu de trois.'},
- eco:{ic:'billet',n:2,t:()=>'Faire beaucoup avec rien',d:g=>`Deux films à moins de ${g.toLocaleString('fr-FR').replace(/\s/g,'\u00a0')}\u00a0$ qui rapportent le double.`,r:()=>'Les décors te coûtent un tiers de moins.'},
+ eco:{ic:'billet',n:2,t:()=>'Faire beaucoup avec rien',d:g=>`Deux films à moins de ${dol(g)} qui rapportent le double.`,r:()=>'Les décors te coûtent un tiers de moins.'},
  amis:{ic:'coeur',n:3,t:()=>'Remplir la grande table',d:()=>'Trois personnes de plus dans ta bande, et qui t’aiment bien.',r:()=>'La grande table est à toi. Un dîner fait deux fois plus plaisir.'},
  ecran:{ic:'salle',n:1,t:()=>'Avoir un écran de plus',d:()=>'Acheter un cinéma.',r:()=>'Le pop-corn est pour toi. Tes salles rapportent un quart de plus.'},
  debut:{ic:'public',n:2,t:()=>'Lancer des inconnus',d:()=>'Deux films qui marchent, avec quelqu’un que personne ne connaît.',r:()=>'Tout le monde veut apprendre chez toi. Les gens progressent deux fois plus vite.'},

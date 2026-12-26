@@ -1,6 +1,6 @@
 // La Nuit du cinéma : une fois par an, un film à présenter, cinq jurés que tu connais, trois soirées pour les convaincre. Les règles, sans images.
 import{lien,aimer,promettre,STUDIOS,DECORS}from'./affaires.js';import{HOTES,invite}from'./premiere.js';
-export const N={avant:8,soirs:3,note:1,gout:.5,maison:2,ami:1.5,lien:1.1,hasard:.45,sol:1.5,copie:200,diner:150,enveloppe:1500,gCopie:.52,gDiner:.9,gRole:2.1,gEnv:3.2,rival:1.15,visites:[5,2],prestige:14,plus:2.2,an:.35};
+export const N={avant:8,soirs:3,note:1,gout:.5,maison:2,ami:1.5,lien:1.1,hasard:.45,sol:1.5,copie:200,diner:4,enveloppe:1500,gCopie:.52,gDiner:.9,gRole:2.1,gEnv:3.2,rival:1.15,visites:[5,2],prestige:14,plus:2.2,an:.35};
 const AN=48,pre=p=>p.nom.split(' ')[0],bo=(x,a,b)=>Math.max(a,Math.min(b,x)),e=p=>p.g==='f'?'e':'',Il=p=>p.g==='f'?'Elle':'Il',GEN=['la romance','l’épouvante','l’action','la comédie'];
 const TIT=[['Ne m’attends pas','La robe bleue','Presque nous'],['La treizième heure','L’invité','Le puits'],['Zone rouge','La horde','Code noir'],['Papa est rentré','Oups','Une semaine en trop']];
 // chaque film d'un rival est noté ici le jour où il est lancé

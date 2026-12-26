@@ -1,0 +1,42 @@
+// La projection à l'écran : on filme les quatre morceaux avec les vrais acteurs, on éteint, et le trait rouge suit ce que la salle ressent.
+import*as T from'./lib/three.module.min.js';import{ic,GENRE}from'./icones.js';import{Chaine}from'./rendu.js';
+const W=560,H=336,N=18;
+// comment on filme chaque émotion : à deux, seul (geste, et de quel côté il se joue), et le cadre
+const DEUX=[['approche','danse','main','sourit','baiser'],['montre','chuchote','derriere','recule','ombre'],['dosados','vise','esquive','plonge','face'],['explique','glisse','double','cache','tarte']],
+ SEUL=[[['detourne',1],['sourit',1],['recite',0]],[['cri',1],['derriere',0],['montre',1]],[['plonge',1],['esquive',0],['vise',0]],[['chute',0],['gigue',0],['cache',0]]];
+export function creerProjection(J){const{A,esc,son,sons,ouvrir,fete,pre,salle,plateau}=J;let ch=null,oeil=null,stock=new Map,tm=[],fini=null,occupe=0,cours=0,tirage=[];
+ const cle=(f,x)=>f.id+'|'+x.id,vide=()=>{for(const c of stock.values())for(const r of c.R)r.dispose();stock.clear();tirage=[]},note=x=>[...String(x.t)].reduce((a,c)=>(a*31+c.charCodeAt())%997,7);
+ // on tourne pour de bon : le décor, les costumes, un geste, et dix-huit images
+ async function filmer(f,X){ch??=new Chaine(J.R3,W,H,false);oeil??=new T.PerspectiveCamera(30,W/H,.3,900);const L=X.filter(x=>!stock.has(cle(f,x)));if(!L.length)return;const E=J.E,groupes=new Map;
+  for(const x of L){let lieu=x.lieu||f.lieu;if(A.DECORS[lieu]&&!A.decorDe(E,lieu))lieu=A.DECORS[f.lieu]&&!A.decorDe(E,f.lieu)?'parc':f.lieu;const mien=!x.qui||f.acteurs.includes(x.qui),ac=mien?f.acteurs:[x.qui,x.et].filter(i=>i&&E.gens[i]?.metier==='acteur');if(!ac.length)ac.push(...f.acteurs);const k=lieu+'|'+ac;(groupes.get(k)||groupes.set(k,{lieu,ac,L:[]}).get(k)).L.push(x)}
+  for(const g of groupes.values()){await plateau.ouvrir({...f,lieu:g.lieu,acteurs:g.ac},{},{place:A.decorDe(E,g.lieu)?.place??f.place??0});for(const x of g.L){const n=note(x),duo=g.ac.length>1&&(x.et||x.scene||!x.qui&&!x.lieu),nu=!x.qui&&!x.scene&&!!x.lieu,k=x.scene?4:(n+X.indexOf(x))%(duo?4:3),R=[];
+    const plan=nu?{vide:1,cadre:n%2?'large':'large2'}:duo?{g:DEUX[x.m][k],cadre:x.scene?'scene':['b','c','a','d'][X.indexOf(x)%4]}:{g:SEUL[x.m][k][0],seul:Math.max(0,g.ac.indexOf(x.qui)),cote:SEUL[x.m][k][1],cadre:['chute','plonge','gigue'].includes(SEUL[x.m][k][0])?'a':['pres','taille','bas'][X.indexOf(x)%3]};
+    for(let i=0;i<N;i++){const r=new T.WebGLRenderTarget(W,H,{depthBuffer:false});plateau.plan(plan,x.m,i/(N-1),oeil);J.eclaire(x.m,g.lieu);J.R3.shadowMap.needsUpdate=true;ch.rendre(J.scene,oeil,J.S,r);R.push(r)}J.R3.setRenderTarget(null);
+    const b=new Uint8Array(W*H*4),c=document.createElement('canvas'),q=c.getContext('2d');c.width=W;c.height=H;const I=q.createImageData(W,H);J.R3.readRenderTargetPixels(R[Math.round(N*.6)],0,0,W,H,b);for(let y=0;y<H;y++)I.data.set(b.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);q.putImageData(I,0,0);stock.set(cle(f,x),{R,c});await new Promise(r=>setTimeout(r,0))}plateau.fermer()}}
+ // qui vient voir : des gens de la bande, des curieux, jamais ceux qui ont joué dedans
+ function invites(f){const E=J.E,G=Object.values(E.gens).filter(p=>!f.equipe.includes(p.id)&&!(p.absent>E.s)),k=p=>(p.studio==='toi'?0:p.studio?200:100)+(p.id.charCodeAt(0)*7+p.id.charCodeAt(1)*13+f.id*31)%97;return G.sort((a,b)=>k(a)-k(b)).slice(0,5).map(p=>p.id)}
+ // ce que la salle ressent à chaque morceau, entre -1 et 1
+ const niveaux=(L,r)=>L.map((x,i)=>Math.max(-1,Math.min(1,(x.v-3)*.27*(i===3?1.2:1)+(i?{bien:.5,pareil:-.5,bof:0}[r.joints[i-1]]:0))));
+ const PW=640,PH=74,trait=V=>{const P=[[4,PH/2]];V.forEach((v,i)=>{const x=PW*(i+.5)/4,y=PH/2-v*(PH/2-9);P.push([x-34,y+(i%2?2:-2)],[x+36,y+(i%2?-3:3)])});P.push([PW-4,P.at(-1)[1]]);let d=`M${P[0]}`;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],m=(a[0]+b[0])/2;d+=`C${m} ${a[1]} ${m} ${b[1]} ${b}`}return d};
+ const pouls=(L,V,marque)=>`<div class="pouls"><div class="courbe"><svg viewBox="0 0 ${PW} ${PH}" preserveAspectRatio="none" aria-hidden="true"><path class="mil" d="M0 ${PH/2}H${PW}"/><path class="tr" pathLength="1" d="${trait(V)}"/></svg><i>Ils adorent</i><i>Ils décrochent</i></div><div class="vues">${L.map((x,i)=>`<span class="vg ${marque===i?'bas':''}"><canvas width="280" height="150"></canvas>${ic(GENRE[x.m])}</span>`).join('')}</div></div>`;
+ const vignettes=(b,f,L)=>b.querySelectorAll('.vg canvas').forEach((c,i)=>{const s=stock.get(cle(f,L[i]))?.c;if(s)c.getContext('2d').drawImage(s,0,18,W,300,0,0,280,150)});
+ const plus=(ms,f)=>tm.push(setTimeout(f,ms)),stop=()=>{for(const t of tm)clearTimeout(t);tm=[]};
+ async function voir(f,L,r,suite){const c=++cours,E=J.E,V=niveaux(L,r),P=invites(f),g=A.etages(E).some(x=>x.s==='projection')?'salle':'garage';stop();occupe=1;J.pause();J.voile(true);son('projecteur');const t0=performance.now();await new Promise(r=>setTimeout(r,300));let ok=true;
+  try{await filmer(f,L);J.cacher(true);await salle.preparer(g,P,f.real);salle.ouvrir()}catch(e){console.warn('projection',e);ok=false;try{plateau.fermer()}catch{}J.cacher(true)}if(c!==cours)return;occupe=0;
+  ouvrir(`<div class="phaut"><b>${esc(f.titre)}</b></div><div class="dit" aria-live="polite"><p></p></div><div class="pbas">${pouls(L,V)}<button class="mo" id="pa">Passer</button></div>`,b=>{b.classList.add('noir');vignettes(b,f,L);b.querySelector('#pa').onclick=()=>fini?.()},'projo');setTimeout(()=>J.voile(false),60);
+  fini=()=>{fini=null;stop();sons.tourne(false);son('arret');salle.lumiere(1);suite()};if(!ok)return fini();
+  const b=document.querySelector('.b-projo'),dit=b.querySelector('.dit p'),tr=b.querySelector('.tr'),vg=[...b.querySelectorAll('.vg')],T1=1750,D=3500,D4=4100,la=f=>()=>{if(c===cours&&b.isConnected&&salle.actif)f()};
+  tr.style.strokeDashoffset=1;sons.tourne(true);plus(350,la(()=>{salle.amorce();son('perfo',{min:0})}));let t=1500;
+  L.forEach((x,i)=>{const s=stock.get(cle(f,x)),d=i===3?D4:D,k=i?r.joints[i-1]:'',bon=k==='bien'||x.v>=4&&k!=='pareil',bas=k==='pareil'||x.v<=2&&k!=='bien';
+   plus(t,la(()=>{salle.plan('dos');salle.passer(s.R,x.m,N/2.3);son('perfo',{v:2,min:0});dit.textContent='';vg.forEach((q,j)=>q.classList.toggle('actu',j===i));vg[i].classList.add('vu');tr.style.transition=`stroke-dashoffset ${d}ms linear`;tr.style.strokeDashoffset=1-(i===3?1:(i+1)/4)}));
+   // la peur et le rire prennent toute la salle d'un coup, le reste arrive plus doucement
+   plus(t+T1-(x.m===1?260:120),la(()=>reagir(x,i,k,bon,bas)));plus(t+T1,la(()=>{salle.plan(i===1?'gauche':i===2?'droite':'tous');dit.textContent=J.replique(L,i,k,bon)}));t+=d});plus(t+200,la(()=>fini?.()))}
+ function reagir(x,i,k,bon,bas){const o=[0,1,2,3,4].sort(()=>Math.random()-.5),n=bon?5:bas?0:2,G=['pleure','sursaut','captive','rire'][x.m];
+  o.forEach((q,j)=>{if(j<n)salle.geste(q,x.m===0&&j>2?'captive':G,x.m===1?2.6:2.7,{dans:x.m===1?j*.035:j*.13});else if(bas)salle.geste(q,['baille','montre','dort','voisin','montre'][j],2.7,{dans:j*.16});else if(j===2)salle.geste(q,x.m===3?'voisin':'captive',2.4,{dans:.3})});
+  if(bas)son('toux',{v:.8});else if(x.m===3)son('rires',{v:bon?1:.45});else if(x.m===1)son('souffle',{v:bon?1:.4});else if(x.m===2&&bon)son('souffle',{v:.6,ton:1.12});if(k==='bien')son('peu',{dans:.35,v:.7})}
+ // les lumières se rallument : la salle dit ce qu'elle en pense avant les mots
+ function verdict(f,L,r,n,html,poser){const V=niveaux(L,r),m=Math.min(...V),i=m<-.12?V.indexOf(m):-1;f._bas=i;
+  ouvrir(`<div class="phaut"><b>${esc(f.titre)}</b></div><div class="dit"></div><div class="pbas fini">${pouls(L,V,i)}${html}</div>`,b=>{b.classList.add('clair');vignettes(b,f,L);if(i>=0)b.querySelectorAll('.vg')[i].insertAdjacentHTML('beforeend','<em>C’est là qu’on les perd</em>');
+   if(salle.actif){salle.plan('fin');salle.lumiere(1);for(let q=0;q<5;q++){salle.triste(q,n<=0);if(n>=4){salle.debout(q);salle.geste(q,'applaudit',60,{dans:.15+q*.16,tient:true})}else if(n===3)salle.geste(q,'applaudit',60,{dans:.2+q*.12,tient:true});else if(n===2)salle.geste(q,q%2?'applaudit':'voisin',3.4,{dans:.3+q*.2});else if(n===1)salle.geste(q,['montre','voisin','baille','voisin','montre'][q],3.6,{dans:q*.2});else if(q%2===0)salle.geste(q,'part',5.5,{dans:.4+q*.45,tient:true});else salle.geste(q,'voisin',3,{dans:.8})}}poser(b)},'projo')}
+ function fermer(garde){cours++;stop();fini=null;sons.tourne(false);if(!garde)vide();if(!salle.actif){J.cacher(false);return}salle.fermer();J.cacher(false)}
+ return{voir,verdict,fermer,filmer,get occupe(){return occupe},get stock(){return stock}}}

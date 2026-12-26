@@ -1,6 +1,6 @@
 // La soirée d'un film qui cartonne : qui monte dans la voiture, le tapis, l'unique photo, et la une du lendemain.
 import{ic}from'./icones.js';
-const VOITURE='<svg viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path fill="#1b1c2b" d="M12 178C10 140 26 122 84 116L196 108C224 44 262 18 330 14L770 10c66 0 98 30 124 92l60 12c26 6 34 26 34 62l-4 26-972 4z"/><path fill="#fffdf6" d="M18 172l966-6-1 9-965 7z"/><path fill="#f3b32b" d="M960 128l24 6 2 20-26-3zM14 140l22-5v18l-22 3z"/><g fill="#1b1c2b" stroke="#f3e7c6" stroke-width="9"><circle cx="190" cy="204" r="43"/><circle cx="812" cy="202" r="43"/></g><g fill="#fffdf6"><circle cx="190" cy="204" r="13"/><circle cx="812" cy="202" r="13"/></g></svg>';
+const VOITURE='<svg viewBox="0 -64 1000 324" preserveAspectRatio="none" aria-hidden="true"><path fill="#1b1c2b" d="M12 178C10 140 26 122 84 116L196 108C224 8 262 -46 330 -50L770 -54c66 0 98 54 124 156l60 12c26 6 34 26 34 62l-4 26-972 4z"/><path fill="#fffdf6" d="M18 172l966-6-1 9-965 7z"/><path fill="#f3b32b" d="M960 128l24 6 2 20-26-3zM14 140l22-5v18l-22 3z"/><g fill="#1b1c2b" stroke="#f3e7c6" stroke-width="9"><circle cx="190" cy="204" r="43"/><circle cx="812" cy="202" r="43"/></g><g fill="#fffdf6"><circle cx="190" cy="204" r="13"/><circle cx="812" cy="202" r="13"/></g></svg>';
 export function creerPremiere(J){const{A,esc,son,ouvrir,img,prix,fete,pre,tapis,vivants}=J;let ids=[],fini=0,cours=null;
  const attend=f=>A.peutPremiere(J.E,f);
  // ——— les invitations : trois places, sept visages ———

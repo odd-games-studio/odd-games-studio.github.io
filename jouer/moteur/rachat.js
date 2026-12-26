@@ -1,6 +1,6 @@
 // Racheter un studio, face à face. Le patron annonce un prix, mais il tient à quelque chose de plus que l'argent, et ça se voit : il le regarde.
 // On peut poser de l'argent, parler d'un objet du bureau, se taire, ou se lever. Le soir tombe pendant ce temps, et à la nuit c'est fini. Les règles, sans images.
-import{racheter,prixStudio,aimer}from'./affaires.js';
+import{dol}from'./argent.js';import{racheter,prixStudio,aimer}from'./affaires.js';
 const borne=(x,a,b)=>Math.max(a,Math.min(b,x)),pre=p=>p.nom.split(' ')[0];
 export const X1={entree:.6,heures:6,depart:[.93,.99],secret:.17,rien:.04,refus:.03,silence:[.03,.02],lever:.05,presque:.93,non:.74,attente:9,tenir:6,film:1500,...globalThis.process?.env?.XREG?JSON.parse(process.env.XREG):{}};
 export const PATRONS=['large','minerve'],SALLE={large:'palace',minerve:'lux'};
@@ -32,7 +32,7 @@ export function signerRachat(E,N){const id=N.id,S=E.studios[id],pl=N.promis,v=N.
 export function rater(E,N){const S=E.studios[N.id];if(!S)return;S.hostile=Math.min(100,S.hostile+(N.fini==='nuit'?6:10))}
 export function semaineRachat(E,lettre){for(const d of E.derniers||[])if(d.s<=E.s&&!d.lu){d.lu=1;const l=lettre('dernier',d.id);if(l)E.file.push(l)}}
 const QUI={large:['Victor',''],minerve:['Iris','e']};
-export const lettreDernier=(E,V,id)=>{const[n]=QUI[id];return{sinon:1,...V(E,'Mon dernier film est fini',id,id==='large'?'Je l’ai tourné en trois semaines, avec des gens qui savaient leur texte. Il dure deux heures dix. Je n’enlèverai rien.':'C’est une histoire avec deux personnages et une fenêtre. J’en suis contente. Je crois que tu ne vas pas aimer la fin.',[{t:'On le sort',d:`${X1.film.toLocaleString('fr-FR')} $ de copies, et on verra bien`,prix:X1.film,f:()=>{E.argent-=X1.film;const k=E.al();if(k<.6){const g=rond(2500+E.al()*5500);E.argent+=g;E.prestige+=9;E.file.push({mot:`Le dernier film de ${n} a rempli les salles. Il rapporte ${g.toLocaleString('fr-FR')} $.`})}else{E.prestige+=2;E.file.push({mot:`Le dernier film de ${n} n’a pas attiré grand monde.`})}}},{sans:`Le dernier film de ${n} est resté dans sa boîte.`,t:'On le garde dans sa boîte',d:'Les gens du métier vont le savoir',f:()=>{E.prestige=Math.max(0,E.prestige-6)}}])}};
+export const lettreDernier=(E,V,id)=>{const[n]=QUI[id];return{sinon:1,...V(E,'Mon dernier film est fini',id,id==='large'?'Je l’ai tourné en trois semaines, avec des gens qui savaient leur texte. Il dure deux heures dix. Je n’enlèverai rien.':'C’est une histoire avec deux personnages et une fenêtre. J’en suis contente. Je crois que tu ne vas pas aimer la fin.',[{t:'On le sort',d:`${dol(X1.film)} de copies, et on verra bien`,prix:X1.film,f:()=>{E.argent-=X1.film;const k=E.al();if(k<.6){const g=rond(2500+E.al()*5500);E.argent+=g;E.prestige+=9;E.file.push({mot:`Le dernier film de ${n} a rempli les salles. Il rapporte ${dol(g)}.`})}else{E.prestige+=2;E.file.push({mot:`Le dernier film de ${n} n’a pas attiré grand monde.`})}}},{sans:`Le dernier film de ${n} est resté dans sa boîte.`,t:'On le garde dans sa boîte',d:'Les gens du métier vont le savoir',f:()=>{E.prestige=Math.max(0,E.prestige-6)}}])}};
 // ——— ce qui se dit ———
 export const MOTS={large:{
  entre:'Assieds-toi. J’ai un dîner ce soir.',annonce:n=>`Grand Large, c’est ${n}. Tu peux recompter, ça ne changera pas.`,
