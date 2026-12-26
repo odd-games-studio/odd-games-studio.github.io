@@ -72,3 +72,19 @@ details p{display:flex;gap:1.4em;margin-top:.75em}.aide{font-size:.82em;white-sp
 }
 @media(max-height:480px){.fiche{align-content:start}.planche{max-width:none}.mots{bottom:46cqh}.fente{height:58vh}.nom{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+
+/* moteur : le site était un décor. La page est un panneau, on recule, et le studio est derrière (vie-moteur.js) */
+@font-face{font-family:Moteur;font-display:block;src:url(polices/moteur.ttf)}
+.accueil{background:var(--papier);transition:transform 1s cubic-bezier(.5,0,.12,1),box-shadow .8s}.accueil::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .9s;background:radial-gradient(75% 95% at 28% 12%,#fff0 30%,rgb(84 46 20/.30)),radial-gradient(65% 90% at 78% 18%,#fff0 40%,rgb(60 34 30/.26));mix-blend-mode:multiply}
+.tournage .accueil{transform:scale(.72) rotate(-.35deg);box-shadow:0 0 0 .9vh #a8794a,0 0 0 1.1vh #6b4326,0 5vh 9vh rgb(0 0 0/.7)}.tournage .accueil::after{opacity:1}
+.studio-fond{position:fixed;inset:0;overflow:hidden;visibility:hidden;background:#241f24}.studio-fond.vu{visibility:visible}.studio-fond img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.22);transform-origin:50% 88%;transition:transform 1.2s cubic-bezier(.3,0,.1,1)}.tournage .studio-fond img{transform:none}
+.equipe{position:fixed;inset:0;overflow:hidden;pointer-events:none}.equipe canvas{position:absolute;bottom:0;transform:translateY(112%);transition:transform .7s cubic-bezier(.6,0,.8,.4)}.tournage .equipe canvas{transform:translateY(1vh);transition:transform .8s cubic-bezier(.15,.8,.25,1) .3s}.tournage .equipe canvas+canvas{transition-delay:.42s}.tournage .equipe canvas+canvas+canvas{transition-delay:.52s}
+.net .accueil,.net .studio-fond img,.net .equipe canvas,.net .accueil::after{transition:none!important}
+#moteur .titre{color:#d4311c}
+.clap{position:fixed;z-index:9;left:50%;top:50%;width:min(58vh,74vw);margin:min(-20vh,-25vw) 0 0 max(-29vh,-37vw);pointer-events:none;color:#fffdf6;font:400 min(3.3vh,4.2vw)/1 Moteur;animation:clap 1.35s both}
+.clap .baton{display:block;height:min(6.4vh,8.2vw);background:repeating-linear-gradient(115deg,#fffdf6 0 min(5vh,6.4vw),#1b1c2b min(5vh,6.4vw) min(10vh,12.8vw));transform-origin:1.6vh 100%;box-shadow:inset 0 0 0 .35vh #1b1c2b}.clap .haut{background:repeating-linear-gradient(65deg,#fffdf6 0 min(5vh,6.4vw),#1b1c2b min(5vh,6.4vw) min(10vh,12.8vw));animation:baton 1.35s both}
+.ardoise{background:#1b1c2b;padding:2.6vh 3vh 2.8vh}.ardoise p{display:flex;gap:4vh;border-bottom:2px solid rgb(255 253 246/.35);padding-bottom:1.5vh}.ardoise p+p{border:0;padding:1.9vh 0 0}.ardoise b{font-weight:400;font-size:1.25em}.ardoise span{flex:1;display:flex;align-items:baseline;gap:.5em;color:#f3b32b}.ardoise span b{font-size:2.5em;color:#fffdf6}
+@keyframes clap{0%{transform:translateY(78vh) rotate(5deg);animation-timing-function:cubic-bezier(.1,.8,.3,1)}22%,34%{transform:rotate(-2deg);animation-timing-function:linear}38%{transform:translateY(.9vh) rotate(-1.2deg)}43%,56%{transform:rotate(-2deg);animation-timing-function:cubic-bezier(.7,0,.9,.4)}100%{transform:translateY(105vh) rotate(7deg)}}
+@keyframes baton{0%,24%{transform:rotate(-27deg);animation-timing-function:cubic-bezier(.8,0,1,.6)}35%{transform:none}38%{transform:rotate(-2.5deg)}42%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.clap{display:none}}
+@media(max-aspect-ratio:4/5){.fente[data-jeu=moteur] .vue{transform:translate(-76.5%,-62%)}}

@@ -1,10 +1,10 @@
 'use strict'; // Ouvrir une fente, c'est agrandir son image depuis sa place exacte jusqu'à tout l'écran.
 const $$ = (q, r = document) => [...r.querySelectorAll(q)], accueil = document.querySelector('.accueil'), fentes = $$('a.fente'), racine = new URL(document.baseURI), teinte = document.querySelector('meta[name=theme-color]'), papier = '#f6f5f1', calme = matchMedia('(prefers-reduced-motion:reduce)');
 let ici = document.querySelector('.monde.ouvert'), anims = [], pousse = false, clavier = false; addEventListener('keydown', () => { clavier = true; }, true); addEventListener('pointerdown', () => { clavier = false; }, true);
-const fenteDe = m => fentes.find(f => f.dataset.jeu === m.id), survole = f => { fentes.forEach(q => q.classList.toggle('la', q === f)); if (!ici) window.VIE?.['le-phare']?.nuit(f?.dataset.jeu === 'le-phare'); if (f) reveille(f.dataset.jeu); }; // la fente du phare fait tomber la nuit (vie-phare.js)
+const fenteDe = m => fentes.find(f => f.dataset.jeu === m.id), survole = f => { fentes.forEach(q => q.classList.toggle('la', q === f)); if (!ici) { window.VIE?.['le-phare']?.nuit(f?.dataset.jeu === 'le-phare'); if (!f || f.dataset.jeu === 'le-phare') VIE.moteur?.plateau(false); else if (f.dataset.jeu === 'moteur') VIE.moteur?.plateau(true); } if (f) reveille(f.dataset.jeu); }; // la fente du phare fait tomber la nuit (vie-phare.js), celle de moteur fait reculer la page (vie-moteur.js)
 for (const m of $$('.monde')) m.querySelector('.vue img').decode().catch(() => {}); // les images sont prêtes avant qu'on ouvre
 for (const f of fentes) { f.addEventListener('pointerenter', e => { document.getElementById(f.dataset.jeu).querySelector('.vue img').decode().catch(() => {}); if (e.pointerType !== 'touch') survole(f); }); f.addEventListener('focus', () => { if (clavier) survole(f); }); f.addEventListener('blur', () => survole(null)); }
-document.querySelector('.fentes').addEventListener('pointerleave', e => { if (!ici && !(document.querySelector('.accueil.nuit') && e.relatedTarget)) survole(null); });
+document.querySelector('.fentes').addEventListener('pointerleave', e => { if (!ici && !((document.querySelector('.accueil.nuit') || VIE.moteur?.tourne) && e.relatedTarget)) survole(null); });
 
 // ---------- la vie dans les images (vie.js) : tout bouge dès l'accueil ; un monde ouvert vit seul, et rien ne tourne quand on ne regarde pas ----------
 let cache_ = false; const mondes = {}, ouvre_ = id => document.getElementById(id).classList.contains('ouvert'), vivant = id => !document.hidden && !calme.matches && !cache_ && (!ici || ici.id === id || ouvre_(id));
@@ -34,8 +34,8 @@ let pages = null; function tourne_(m, f, t, ouvre, o) { pages?.remove(); pages =
 
 async function va(id, anime = true) { const m = id ? document.getElementById(id) : null; if (m === ici) return; const avant = ici; ici = m; if (m) { m.classList.add('ouvert', 'arrive'); entre(m); reveille(m.id); } else { avant.classList.add('arrive'); tous(); VIE[avant.id]?.sort?.(); } document.title = m ? m.getAttribute('aria-label') : document.body.dataset.studio; teinte.content = m ? getComputedStyle(m).getPropertyValue('--fond').trim() : papier; accueil.inert = !!m;
   if (avant) { avant.inert = true; $$('details', avant).forEach(d => { d.open = false; }); lit(avant, false); if (m) avant.classList.remove('ouvert', 'arrive'); }
-  if (m) { m.inert = false; m.classList.add('ouvert', 'arrive'); if (anime) { if (!await mouvement(m, true)) return; } m.classList.remove('arrive'); if (clavier) m.querySelector('.jouer').focus({ preventScroll: true }); }
-  else { avant.classList.add('arrive'); survole(null); if (clavier) fenteDe(avant).focus({ preventScroll: true }); if (anime && !await mouvement(avant, false)) return; if (ici !== avant) avant.classList.remove('ouvert', 'arrive'); } tous(); }
+  if (m) { m.inert = false; m.classList.add('ouvert', 'arrive'); if (anime) { if (!await mouvement(m, true)) return; } m.classList.remove('arrive'); VIE.moteur?.plateau(false, true); if (clavier) m.querySelector('.jouer').focus({ preventScroll: true }); }
+  else { VIE.moteur?.plateau(false, true); avant.classList.add('arrive'); survole(null); if (clavier) fenteDe(avant).focus({ preventScroll: true }); if (anime && !await mouvement(avant, false)) return; if (ici !== avant) avant.classList.remove('ouvert', 'arrive'); } tous(); }
 
 const simple = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button), local = location.protocol !== 'file:';
 const ferme = () => { if (!ici) return; if (pousse) history.back(); else { if (local) history.pushState(null, '', racine); va(null); } };
