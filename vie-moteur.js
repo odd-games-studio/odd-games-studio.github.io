@@ -4,7 +4,8 @@ VIE.moteur = (() => {
   const cadre = [2560, 880, 1280, 1100], CAM = [2560, 1060, 1080, 900], PER = [2640, 900, 1200, 1000], NC = 37, PAS = 4.5 * Math.PI / 180, PIED = 2937, OEIL = 1330;
   const image = (src) => new Promise((o, n) => { const i = new Image(); i.onload = () => o(i.decode ? i.decode().then(() => i, () => i) : i); i.onerror = n; i.src = src; }), borne = (a, b, x) => Math.min(b, Math.max(a, x)), dans = () => typeof ici !== 'undefined' && ici?.id === 'moteur';
   let camera, perche, angle = -.55, vit = 0, der = 0, souris = null, quand = -9, tt = 0;
-  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { souris = [e.clientX, e.clientY]; quand = tt; } }, { passive: true }); addEventListener('pointerdown', e => { souris = [e.clientX, e.clientY]; quand = tt; }, { passive: true });
+  for (const q of ['pointerover', 'pointermove']) addEventListener(q, e => { if (e.pointerType !== 'touch') { souris = [e.clientX, e.clientY]; quand = tt; } }, { passive: true, capture: true }); // « over » d'abord : la fente prévient avant que la souris ait bougé
+  addEventListener('pointerdown', e => { souris = [e.clientX, e.clientY]; quand = tt; }, { passive: true });
   // où regarde-t-il ? vers la souris ; sans souris, il passe les autres jeux en revue
   function vise(c, t) { if (souris && t - quand < 7) { const r = c.parentElement.getBoundingClientRect(), x = r.left + PIED / 3840 * r.width, y = r.top + OEIL / 2160 * r.height, dx = souris[0] - x, dy = souris[1] - y; return borne(-1.36, 1.36, Math.atan2(dx, innerHeight * (dans() ? .30 : .20) + Math.max(0, dy) * .5)); } return dans() ? .5 * Math.sin(t * .32) - .25 : -.72 + .5 * Math.sin(t * .34); }
   function dessine(T, t) { tt = t; const dt = borne(0, .1, t - der); der = t; const but = vise(T[0], t), v = borne(-2.1, 2.1, (but - angle) * 3.4); vit += (v - vit) * (1 - Math.exp(-dt * 7)); angle += vit * dt; const n = borne(0, NC - 1, Math.round(angle / PAS) + 18), p = Math.floor(t * 5) % 16;
@@ -18,6 +19,9 @@ VIE.moteur = (() => {
   addEventListener('visibilitychange', () => { if (la && !boucle && !document.hidden) boucle = requestAnimationFrame(image_); });
   function plateau(on, net) { on = on && bouge.matches; if (on === la && !net) return; if (!on) { la = false; clearTimeout(minute); if (net) corps.classList.add('net'); corps.classList.remove('tournage'); minute = setTimeout(() => { if (!la) fond?.classList.remove('vu'); }, net ? 0 : 950); if (net) { void page.offsetWidth; requestAnimationFrame(() => corps.classList.remove('net')); } return; }
     la = true; monte().then(() => { if (!la) return; clearTimeout(minute); const f = page.querySelector('[data-jeu=moteur]').getBoundingClientRect(), x = souris ? borne(0, innerWidth, souris[0]) : f.left + f.width / 2; page.style.transformOrigin = `${x}px 52%`; fond.classList.add('vu'); void page.offsetWidth; corps.classList.add('tournage'); if (!boucle) boucle = requestAnimationFrame(image_); }); }
+
+  // la souris sort du panneau et reste dans le studio : la page revient
+  let sort = 0; addEventListener('pointerover', e => { clearTimeout(sort); if (la && fond?.contains(e.target)) sort = setTimeout(() => { if (la && !ici) survole(null); }, 650); }, { passive: true });
 
   // ---------- le clap : on l'entend presque ----------
   let prise = 0, clap = null; function claque() { clap?.remove(); clap = document.createElement('div'); clap.className = 'clap'; clap.setAttribute('aria-hidden', 'true'); clap.innerHTML = `<i class="baton haut"></i><i class="baton"></i><div class="ardoise"><p><b>${corps.dataset.studio}</b></p><p><span>Film<b>5</b></span><span>Prise<b>${++prise}</b></span></p></div>`; document.body.append(clap); const moi = clap; setTimeout(() => moi.remove(), 1500); }
